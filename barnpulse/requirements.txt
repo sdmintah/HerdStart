@@ -1,0 +1,13 @@
+numpy>=2.0
+pandas>=2.2
+scipy>=1.13
+scikit-learn>=1.5
+statsmodels>=0.14
+opencv-python-headless>=4.10
+matplotlib>=3.9
+plotly>=5.24
+streamlit>=1.40
+pillow>=10.4
+requests>=2.32
+PyYAML>=6.0
+python-pptx>=1.0

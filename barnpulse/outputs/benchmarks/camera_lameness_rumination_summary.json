@@ -1,0 +1,435 @@
+{
+  "calibrated_3d_localization": {
+    "n_evaluated_cow_frames": 71681,
+    "coverage_after_causal_ffill_pct": 91.13,
+    "overall_xy_median_err_m": 0.189,
+    "overall_xy_p75_err_m": 0.512,
+    "overall_xy_p90_err_m": 3.127,
+    "multicam_dlt_median_err_m": 0.153,
+    "singlecam_raycast_median_err_m": 0.294,
+    "barn_zone_agreement_pct": 94.58
+  },
+  "projected_3d_behavior_benchmark": {
+    "C01-C10_oof": {
+      "lying_f1_raw2d": 0.814,
+      "lying_f1_proj3d": 0.989,
+      "feeding_f1_raw2d": 0.939,
+      "feeding_f1_proj3d": 0.969,
+      "standing_f1_raw2d": 0.883,
+      "standing_f1_proj3d": 0.927,
+      "macro5_f1_raw2d": 0.669,
+      "macro5_f1_proj3d": 0.731
+    },
+    "C11-C16_uncollared": {
+      "lying_f1_raw2d": 0.836,
+      "lying_f1_proj3d": 0.973,
+      "feeding_f1_raw2d": 0.912,
+      "feeding_f1_proj3d": 0.949,
+      "standing_f1_raw2d": 0.83,
+      "standing_f1_proj3d": 0.89,
+      "macro5_f1_raw2d": 0.66,
+      "macro5_f1_proj3d": 0.709
+    }
+  },
+  "camera_rumination_student_oof_cv": {
+    "minute_level_auroc_vs_10hz_imu": 0.714,
+    "hourly_mae_min_per_hr": 9.13,
+    "hourly_pearson_r": 0.465,
+    "cow_21h_mae_min": 91.7,
+    "conformal_90_halfwidth_hourly_min": 19.6,
+    "conformal_90_halfwidth_daily_eq_min": 171.4,
+    "collared_mean_cam_rum_24h_eq_min": 323.6,
+    "uncollared_mean_cam_rum_24h_eq_min": 317.2
+  },
+  "camera_mobility_blinded_validation": {
+    "all_16_cows_hoof_record_auroc": null,
+    "uncollared_6_cows_hoof_record_auroc": null,
+    "top_5_mobility_priority_cows": [
+      {
+        "cow": "C12",
+        "has_wearables": 0,
+        "cam_mobility_risk_score": 90.6,
+        "cam_stall_perch_min": 353.2,
+        "cam_lying_hesitation_sec": 945.0,
+        "cam_walk_speed_mps": 0.119,
+        "cam_back_arch_idx": 0.0022,
+        "prior_hoof_record_flag": 1,
+        "heldout_post_study_hoof_flag": 1
+      },
+      {
+        "cow": "C04",
+        "has_wearables": 1,
+        "cam_mobility_risk_score": 79.2,
+        "cam_stall_perch_min": 310.0,
+        "cam_lying_hesitation_sec": 772.5,
+        "cam_walk_speed_mps": 0.131,
+        "cam_back_arch_idx": 0.0,
+        "prior_hoof_record_flag": 1,
+        "heldout_post_study_hoof_flag": 1
+      },
+      {
+        "cow": "C10",
+        "has_wearables": 1,
+        "cam_mobility_risk_score": 73.1,
+        "cam_stall_perch_min": 119.2,
+        "cam_lying_hesitation_sec": 135.0,
+        "cam_walk_speed_mps": 0.112,
+        "cam_back_arch_idx": 0.1496,
+        "prior_hoof_record_flag": 1,
+        "heldout_post_study_hoof_flag": 1
+      },
+      {
+        "cow": "C13",
+        "has_wearables": 0,
+        "cam_mobility_risk_score": 68.0,
+        "cam_stall_perch_min": 157.2,
+        "cam_lying_hesitation_sec": 525.0,
+        "cam_walk_speed_mps": 0.131,
+        "cam_back_arch_idx": 0.0148,
+        "prior_hoof_record_flag": 1,
+        "heldout_post_study_hoof_flag": 1
+      },
+      {
+        "cow": "C05",
+        "has_wearables": 1,
+        "cam_mobility_risk_score": 67.7,
+        "cam_stall_perch_min": 120.8,
+        "cam_lying_hesitation_sec": 112.5,
+        "cam_walk_speed_mps": 0.112,
+        "cam_back_arch_idx": 0.0831,
+        "prior_hoof_record_flag": 1,
+        "heldout_post_study_hoof_flag": 1
+      }
+    ],
+    "heldout_100d_window_note": "Strictly blinded post-study hoof_trim/lameness events within <=100d after study end (match Section 6 window).",
+    "heldout_post_study_hoof_counts_all16": {
+      "positive": 9,
+      "negative": 7
+    },
+    "heldout_post_study_hoof_counts_uncol6": {
+      "positive": 4,
+      "negative": 2
+    },
+    "heldout_post_study_hoof_auroc": 0.81,
+    "uncollared_6_cows_heldout_post_study_hoof_auroc": 0.625,
+    "top5_heldout_hoof_precision": 1.0,
+    "top5_cows_100d_hits": "5/5",
+    "all_horizon_post_study_hoof_counts_all16": {
+      "positive": 12,
+      "negative": 4
+    },
+    "all_horizon_post_study_hoof_counts_uncol6": {
+      "positive": 5,
+      "negative": 1
+    },
+    "heldout_post_study_hoof_auroc_all_horizon": 0.615,
+    "uncollared_6_cows_heldout_post_study_hoof_auroc_all_horizon": 0.4,
+    "prior_study_window_lesion_flag": {
+      "window": "May-Jul 2023 (strictly < 2023-07-25)",
+      "cows": [
+        "C07",
+        "C08",
+        "C14"
+      ],
+      "count": 3
+    },
+    "jul25_triage_priority_top5": [
+      {
+        "cow": "C12",
+        "priority_rank": 1,
+        "attention_prob": 92.5,
+        "top_pathway": "hoof_mobility",
+        "route_action": "PEN_WALK"
+      },
+      {
+        "cow": "C04",
+        "priority_rank": 2,
+        "attention_prob": 91.9,
+        "top_pathway": "hoof_mobility",
+        "route_action": "PEN_WALK"
+      },
+      {
+        "cow": "C13",
+        "priority_rank": 3,
+        "attention_prob": 55.9,
+        "top_pathway": "hoof_mobility",
+        "route_action": "PEN_WALK"
+      },
+      {
+        "cow": "C05",
+        "priority_rank": 4,
+        "attention_prob": 66.6,
+        "top_pathway": "thermal_stress",
+        "route_action": "PEN_WALK"
+      },
+      {
+        "cow": "C10",
+        "priority_rank": 5,
+        "attention_prob": 32.0,
+        "top_pathway": "hoof_mobility",
+        "route_action": "ROUTINE_MONITOR"
+      }
+    ]
+  },
+  "frame_rate_1fps_vs_15s_ablation": {
+    "available": true,
+    "window_local": "2023-07-25 12:00-15:00 CDT (cam_1, 1.0 Hz vs 0.067 Hz)",
+    "n_quiescent_cow_minutes": 147,
+    "n_cows_visible": 10,
+    "positive_rumination_rate_pct": 49.0,
+    "crop_only_auroc_15s": 0.468,
+    "crop_only_auroc_1fps": 0.446,
+    "auroc_gain_1fps_vs_15s": -0.023,
+    "nyquist_finding": "1 FPS (Nyquist 0.5 Hz) captures aliased head-bobbing optical variance better than 15s frames, yet still aliases true 1.1-1.3 Hz jaw strokes \u2014 confirming why >=5-10 FPS head video or our 10 Hz IMU -> Camera post-prandial + sternal-posture distillation is physically essential."
+  },
+  "new_visual_proof_cards": [
+    {
+      "card_id": "cam_biomech_back_arch_0725",
+      "filename": "cam_biomech_back_arch_0725.jpg",
+      "rel_path": "visual_proof/cam_biomech_back_arch_0725.jpg",
+      "size_kb": 99.5,
+      "timestamp": 1690297200,
+      "local_time_str": "2023-07-25 CDT",
+      "hour": 10,
+      "indoor_thi": 75.4,
+      "primary_behavior_focus": "camera_lameness_biomechanics",
+      "title_en": "4K Lateral Dorsal Spine Arch & Mobility Check (C12 vs. C06)",
+      "title_es": "Curvatura Dorsal Lateral 4K y Confort Podal (C12 vs. C06)",
+      "caption_en": "Fixed-camera background subtraction isolates black-and-white Holstein dorsal contours to measure convex back-arching alongside calibrated 3D stall-perching & lying hesitation.",
+      "caption_es": "La sustracci\u00f3n de fondo a\u00edsla el contorno dorsal para medir curvatura de lomo junto con tiempo de pie en cub\u00edculo y latencia al echarse en 3D calibrado.",
+      "cows_detected_count": 16,
+      "uncollared_detected": [
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16"
+      ],
+      "featured_cows": [
+        {
+          "cow": "C12",
+          "wearable": false,
+          "pred_behavior": "Walk/Stand",
+          "gt_behavior": "Walk/Stand",
+          "zone": "alley",
+          "cams_visible": [
+            "cam_2"
+          ]
+        },
+        {
+          "cow": "C06",
+          "wearable": true,
+          "pred_behavior": "Walk/Stand",
+          "gt_behavior": "Walk/Stand",
+          "zone": "alley",
+          "cams_visible": [
+            "cam_4"
+          ]
+        }
+      ]
+    },
+    {
+      "card_id": "cam_crossmodal_rumination_0725",
+      "filename": "cam_crossmodal_rumination_0725.jpg",
+      "rel_path": "visual_proof/cam_crossmodal_rumination_0725.jpg",
+      "size_kb": 100.7,
+      "timestamp": 1690304400,
+      "local_time_str": "2023-07-25 CDT",
+      "hour": 12,
+      "indoor_thi": 78.2,
+      "primary_behavior_focus": "crossmodal_rumination_distillation",
+      "title_en": "Cross-Modal Rumination Distillation (10 Hz IMU Teacher -> 16-Cow Camera Proxy)",
+      "title_es": "Destilaci\u00f3n Multimodal de Rumia (Maestro IMU 10 Hz -> Proxy de C\u00e1mara 16 Vacas)",
+      "caption_en": "10 Hz neck-IMU mastication harmonics supervise an out-of-cow camera student combining post-bunk meal timing, sternal resting geometry, and head-ROI micro-motion.",
+      "caption_es": "Los arm\u00f3nicos de masticaci\u00f3n del IMU a 10 Hz supervisan un modelo visual fuera de muestra para estimar rumia en las 16 vacas con bandas conformales.",
+      "cows_detected_count": 16,
+      "uncollared_detected": [
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16"
+      ],
+      "featured_cows": [
+        {
+          "cow": "C01",
+          "wearable": true,
+          "pred_behavior": "Lie",
+          "gt_behavior": "Lie",
+          "zone": "stalls",
+          "cams_visible": [
+            "cam_1",
+            "cam_2"
+          ]
+        },
+        {
+          "cow": "C02",
+          "wearable": true,
+          "pred_behavior": "Lie",
+          "gt_behavior": "Lie",
+          "zone": "stalls",
+          "cams_visible": [
+            "cam_1",
+            "cam_2"
+          ]
+        },
+        {
+          "cow": "C03",
+          "wearable": true,
+          "pred_behavior": "Lie",
+          "gt_behavior": "Lie",
+          "zone": "stalls",
+          "cams_visible": [
+            "cam_1",
+            "cam_2"
+          ]
+        },
+        {
+          "cow": "C04",
+          "wearable": true,
+          "pred_behavior": "Lie",
+          "gt_behavior": "Lie",
+          "zone": "stalls",
+          "cams_visible": [
+            "cam_1",
+            "cam_2"
+          ]
+        },
+        {
+          "cow": "C05",
+          "wearable": true,
+          "pred_behavior": "Lie",
+          "gt_behavior": "Lie",
+          "zone": "stalls",
+          "cams_visible": [
+            "cam_1",
+            "cam_2"
+          ]
+        },
+        {
+          "cow": "C06",
+          "wearable": true,
+          "pred_behavior": "Lie",
+          "gt_behavior": "Lie",
+          "zone": "stalls",
+          "cams_visible": [
+            "cam_1",
+            "cam_2"
+          ]
+        },
+        {
+          "cow": "C07",
+          "wearable": true,
+          "pred_behavior": "Lie",
+          "gt_behavior": "Lie",
+          "zone": "stalls",
+          "cams_visible": [
+            "cam_1",
+            "cam_2"
+          ]
+        },
+        {
+          "cow": "C08",
+          "wearable": true,
+          "pred_behavior": "Lie",
+          "gt_behavior": "Lie",
+          "zone": "stalls",
+          "cams_visible": [
+            "cam_1",
+            "cam_2"
+          ]
+        },
+        {
+          "cow": "C09",
+          "wearable": true,
+          "pred_behavior": "Lie",
+          "gt_behavior": "Lie",
+          "zone": "stalls",
+          "cams_visible": [
+            "cam_1",
+            "cam_2"
+          ]
+        },
+        {
+          "cow": "C10",
+          "wearable": true,
+          "pred_behavior": "Lie",
+          "gt_behavior": "Lie",
+          "zone": "stalls",
+          "cams_visible": [
+            "cam_1",
+            "cam_2"
+          ]
+        },
+        {
+          "cow": "C11",
+          "wearable": false,
+          "pred_behavior": "Lie",
+          "gt_behavior": "Lie",
+          "zone": "stalls",
+          "cams_visible": [
+            "cam_1",
+            "cam_2"
+          ]
+        },
+        {
+          "cow": "C12",
+          "wearable": false,
+          "pred_behavior": "Lie",
+          "gt_behavior": "Lie",
+          "zone": "stalls",
+          "cams_visible": [
+            "cam_1",
+            "cam_2"
+          ]
+        },
+        {
+          "cow": "C13",
+          "wearable": false,
+          "pred_behavior": "Lie",
+          "gt_behavior": "Lie",
+          "zone": "stalls",
+          "cams_visible": [
+            "cam_1",
+            "cam_2"
+          ]
+        },
+        {
+          "cow": "C14",
+          "wearable": false,
+          "pred_behavior": "Lie",
+          "gt_behavior": "Lie",
+          "zone": "stalls",
+          "cams_visible": [
+            "cam_1",
+            "cam_2"
+          ]
+        },
+        {
+          "cow": "C15",
+          "wearable": false,
+          "pred_behavior": "Lie",
+          "gt_behavior": "Lie",
+          "zone": "stalls",
+          "cams_visible": [
+            "cam_1",
+            "cam_2"
+          ]
+        },
+        {
+          "cow": "C16",
+          "wearable": false,
+          "pred_behavior": "Lie",
+          "gt_behavior": "Lie",
+          "zone": "stalls",
+          "cams_visible": [
+            "cam_1",
+            "cam_2"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,695 @@
+<title>Morning Herd Check</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: a herd feed. Left column (sticky on wide screens): name, settings, how it works.
+   Right column: avatar row, a pinned post from the barn, then one post per cow ranked by how
+   much attention she needs. A cow's profile (photos, her week, barn maps) opens in a dialog. */
+:root {
+  --bg: #f3f5f4; --surface: #ffffff; --surface-2: #eef1ef; --line: #dde2df;
+  --ink: #151a1c; --ink-2: #485155; --muted: #737d80;
+  --accent: #2a78d6; --accent-soft: #e2edfa; --band: #d3e4f8; --mark: #e0622a;
+  --check: #b6400c; --check-bg: #fbe7dc; --eye: #8a5c00; --eye-bg: #fbf0d2;
+  --ok: #1e7339; --ok-bg: #e1f1e6; --none-bg: #eceeed;
+  --info-bg: #e7effa; --info-ink: #1d4f8f; --learn-bg: #fbf3df; --learn-ink: #6e4b00;
+  --ring-check: #d9541a; --ring-eye: #d69a12; --ring-ok: #b9c3bd; --ring-seen: #d3d8d5;
+  --s1: #e3eefb; --s2: #b9d4f6; --s3: #86b6ef; --s4: #4f94e3; --s5: #2a6fc4; --s6: #184f95;
+  --shadow: 0 1px 2px rgba(20, 30, 25, 0.06);
+  --font-display: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-body: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --radius: 14px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101315; --surface: #171b1e; --surface-2: #1f2428; --line: #2c3237;
+    --ink: #eef1f0; --ink-2: #b9c1c3; --muted: #8b9497;
+    --accent: #5b9ef0; --accent-soft: #1d2f47; --band: #1f3554; --mark: #f07a45;
+    --check: #ffa47a; --check-bg: #44261a; --eye: #f1c35a; --eye-bg: #3b3018;
+    --ok: #74d18f; --ok-bg: #1b3524; --none-bg: #262b2f;
+    --info-bg: #182a40; --info-ink: #a9cbf5; --learn-bg: #33291a; --learn-ink: #f0cf86;
+    --ring-check: #f07a45; --ring-eye: #e7b53c; --ring-ok: #4a5550; --ring-seen: #353c40;
+    --s1: #1a2a3d; --s2: #1f3f66; --s3: #255a92; --s4: #3478c4; --s5: #5b9ef0; --s6: #a9cbf5;
+    --shadow: none;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101315; --surface: #171b1e; --surface-2: #1f2428; --line: #2c3237;
+  --ink: #eef1f0; --ink-2: #b9c1c3; --muted: #8b9497;
+  --accent: #5b9ef0; --accent-soft: #1d2f47; --band: #1f3554; --mark: #f07a45;
+  --check: #ffa47a; --check-bg: #44261a; --eye: #f1c35a; --eye-bg: #3b3018;
+  --ok: #74d18f; --ok-bg: #1b3524; --none-bg: #262b2f;
+  --info-bg: #182a40; --info-ink: #a9cbf5; --learn-bg: #33291a; --learn-ink: #f0cf86;
+  --ring-check: #f07a45; --ring-eye: #e7b53c; --ring-ok: #4a5550; --ring-seen: #353c40;
+  --s1: #1a2a3d; --s2: #1f3f66; --s3: #255a92; --s4: #3478c4; --s5: #5b9ef0; --s6: #a9cbf5;
+  --shadow: none;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px;
+  line-height: 1.5; }
+h1, h2, h3 { font-family: var(--font-display); text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; }
+button { font: inherit; color: inherit; }
+.num { font-variant-numeric: tabular-nums; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.app { max-width: 1060px; margin: 0 auto; padding-block: 24px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; grid-template-columns: 290px minmax(0, 640px); gap: 36px; justify-content: center; }
+.side { position: sticky; top: 20px; align-self: start; display: flex; flex-direction: column; gap: 18px; }
+.feed { display: flex; flex-direction: column; gap: 18px; min-width: 0; }
+
+/* brand + settings */
+.brand { display: flex; align-items: center; gap: 12px; }
+.logo { width: 44px; height: 44px; border-radius: 12px; background: var(--accent); display: grid;
+  place-items: center; flex: none; }
+.logo svg { width: 26px; height: 26px; }
+.brand h1 { font-size: 1.45rem; font-weight: 700; line-height: 1.15; }
+.eyebrow { font-size: 0.72rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--muted); }
+.lede { color: var(--ink-2); font-size: 0.92rem; }
+.box { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+  box-shadow: var(--shadow); }
+.settings { padding: 16px; display: flex; flex-direction: column; gap: 16px; }
+.control { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.control .label { font-size: 0.8rem; font-weight: 600; color: var(--ink-2); }
+.seg { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg button { font-size: 0.84rem; padding: 6px 11px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--surface-2); cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+.dayrow { display: flex; align-items: center; gap: 8px; }
+.dayrow output { font-weight: 600; font-family: var(--font-display); font-size: 1.05rem; flex: 1; }
+.iconbtn { width: 34px; height: 34px; border-radius: 999px; border: 1px solid var(--line);
+  background: var(--surface-2); cursor: pointer; display: grid; place-items: center; flex: none; }
+.iconbtn:disabled { opacity: 0.4; cursor: default; }
+.iconbtn svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; }
+input[type="range"] { width: 100%; accent-color: var(--accent); margin: 0; }
+details.how { padding: 0; }
+details.how summary { cursor: pointer; padding: 12px 16px; font-weight: 600; font-size: 0.9rem; }
+details.how div { padding: 0 16px 14px; color: var(--ink-2); font-size: 0.86rem; display: flex;
+  flex-direction: column; gap: 8px; }
+
+/* avatar row */
+.stories { display: flex; gap: 14px; overflow-x: auto; padding: 14px 16px 12px; scroll-snap-type: x proximity;
+  scrollbar-width: thin; }
+.story { flex: none; width: 66px; display: flex; flex-direction: column; align-items: center; gap: 5px;
+  background: none; border: 0; padding: 0; cursor: pointer; scroll-snap-align: start; }
+.ring { width: 62px; height: 62px; border-radius: 50%; padding: 3px; display: block;
+  background: var(--ring-ok); }
+.ring img { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block;
+  border: 2px solid var(--surface); background: var(--surface-2); }
+.ring.r-check { background: var(--ring-check); }
+.ring.r-eye { background: var(--ring-eye); }
+.ring.r-none { background: repeating-conic-gradient(var(--ring-ok) 0 10deg, transparent 10deg 20deg); }
+.ring.seen { background: var(--ring-seen); }
+.story .nm { font-size: 0.74rem; color: var(--ink-2); white-space: nowrap; }
+.story[aria-current="true"] .nm { color: var(--ink); font-weight: 600; }
+
+/* posts */
+.post { overflow: hidden; }
+.ph { display: flex; align-items: center; gap: 10px; padding: 12px 14px; }
+.who { display: flex; align-items: center; gap: 10px; background: none; border: 0; padding: 0;
+  cursor: pointer; text-align: left; min-width: 0; flex: 1; }
+.av { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; background: var(--surface-2); }
+.who b { display: block; font-weight: 600; font-size: 0.98rem; }
+.who small { display: block; color: var(--muted); font-size: 0.78rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { font-size: 0.74rem; font-weight: 600; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+.st-check { background: var(--check-bg); color: var(--check); }
+.st-eye { background: var(--eye-bg); color: var(--eye); }
+.st-normal { background: var(--ok-bg); color: var(--ok); }
+.st-none { background: var(--none-bg); color: var(--ink-2); }
+.st-done { background: var(--surface-2); color: var(--ink-2); }
+.shot { margin: 0; position: relative; background: var(--surface-2); }
+.shot img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.shot.profile img { aspect-ratio: 16 / 9; object-position: center 40%; }
+.shot figcaption { position: absolute; left: 10px; bottom: 10px; right: 10px; display: flex; flex-wrap: wrap;
+  gap: 6px; align-items: center; pointer-events: none; }
+.pill { background: rgba(10, 14, 16, 0.72); color: #fff; font-size: 0.78rem; padding: 4px 10px;
+  border-radius: 999px; backdrop-filter: blur(4px); }
+.pill b { font-weight: 600; font-variant-numeric: tabular-nums; }
+.ptag { position: absolute; transform: translate(-50%, calc(-100% - 6px)); background: rgba(10, 14, 16, 0.8);
+  color: #fff; font-size: 0.76rem; font-weight: 600; padding: 3px 9px; border-radius: 7px; white-space: nowrap;
+  pointer-events: none; }
+.ptag::after { content: ""; position: absolute; left: 50%; top: 100%; transform: translateX(-50%);
+  border: 6px solid transparent; border-top-color: rgba(10, 14, 16, 0.8); border-bottom: 0; }
+.pill svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2.6; vertical-align: -1px; margin-right: 4px; }
+.pb { padding: 12px 16px 4px; display: flex; flex-direction: column; gap: 8px; }
+.headline { font-family: var(--font-display); font-size: 1.22rem; font-weight: 600; line-height: 1.25; }
+.said { display: flex; flex-direction: column; gap: 3px; color: var(--ink); }
+.camline { font-size: 0.86rem; color: var(--ink-2); display: flex; gap: 8px; align-items: flex-start; }
+.camline svg { width: 16px; height: 16px; flex: none; margin-top: 2px; stroke: var(--muted); fill: none; stroke-width: 1.8; }
+.todo { background: var(--surface-2); border-radius: 10px; padding: 9px 12px; font-size: 0.9rem; }
+.todo b { font-weight: 600; }
+.pf { display: flex; gap: 8px; padding: 10px 14px 14px; flex-wrap: wrap; }
+.act { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line); background: var(--surface);
+  border-radius: 999px; padding: 6px 13px; font-size: 0.86rem; font-weight: 500; cursor: pointer; }
+.act svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 2.2; }
+.act[aria-pressed="true"] { background: var(--ok-bg); color: var(--ok); border-color: transparent; }
+.post.done .shot img { filter: saturate(0.4); opacity: 0.75; }
+.barn-av { width: 40px; height: 40px; border-radius: 50%; background: var(--info-bg); display: grid; place-items: center; flex: none; }
+.barn-av svg { width: 22px; height: 22px; stroke: var(--info-ink); fill: none; stroke-width: 1.8; }
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(108px, 1fr)); gap: 8px; padding-bottom: 12px; }
+.stat { background: var(--surface-2); border-radius: 10px; padding: 8px 10px; display: flex; flex-direction: column; min-width: 0; }
+.stat .k { font-size: 0.72rem; color: var(--ink-2); }
+.stat .v { font-family: var(--font-display); font-size: 1.2rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.stat .s { font-size: 0.7rem; color: var(--muted); }
+.pin { display: inline-flex; align-items: center; gap: 4px; }
+.pin svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; }
+.note { border-radius: var(--radius); padding: 12px 16px; font-size: 0.9rem; }
+.note.learn { background: var(--learn-bg); color: var(--learn-ink); }
+.note b { font-weight: 600; }
+.sechead { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 2px 12px; margin-top: 6px; }
+.sechead h2 { font-size: 1.15rem; font-weight: 600; }
+.sechead span { color: var(--muted); font-size: 0.85rem; }
+.secnote { color: var(--muted); font-size: 0.82rem; margin-top: -10px; }
+.empty { background: var(--ok-bg); color: var(--ok); border-radius: var(--radius); padding: 14px 16px; }
+.minis { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.mini { display: flex; gap: 10px; align-items: stretch; padding: 8px; text-align: left; cursor: pointer; min-width: 0; }
+.mini:hover, .who:hover b { color: var(--accent); }
+.mthumb { width: 84px; height: 84px; border-radius: 10px; object-fit: cover; flex: none; background: var(--surface-2); }
+.mb { display: flex; flex-direction: column; gap: 4px; min-width: 0; padding-top: 2px; }
+.mh { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.mh b { font-weight: 600; }
+.mh .av { width: 24px; height: 24px; }
+.mt { font-size: 0.82rem; color: var(--ink-2); }
+footer { color: var(--ink-2); font-size: 0.82rem; display: flex; flex-direction: column; gap: 6px;
+  border-top: 1px solid var(--line); padding-top: 14px; }
+footer a, details.how a { color: var(--accent); }
+
+/* profile dialog */
+dialog { border: 0; padding: 0; background: transparent; color: var(--ink); max-width: min(900px, calc(100vw - 24px));
+  width: 100%; max-height: calc(100vh - 24px); }
+dialog::backdrop { background: rgba(8, 12, 14, 0.55); }
+.dlg { background: var(--bg); border-radius: 18px; overflow: auto; max-height: calc(100vh - 24px);
+  display: flex; flex-direction: column; gap: 20px; padding: 0 0 24px; }
+.dtop { background: var(--surface); border-bottom: 1px solid var(--line); padding: 18px 20px; display: flex;
+  gap: 18px; align-items: center; position: relative; }
+.bigav { width: 104px; height: 104px; padding: 4px; }
+.dtop h2 { font-size: 1.6rem; font-weight: 700; }
+.facts { color: var(--ink-2); font-size: 0.88rem; display: flex; flex-direction: column; gap: 2px; margin-top: 6px; }
+.close { position: absolute; top: 12px; right: 12px; }
+.dsec { padding: 0 20px; display: flex; flex-direction: column; gap: 10px; }
+.dsec h3 { font-size: 1.08rem; font-weight: 600; }
+.viewer { margin: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+.viewer img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; max-height: 420px; }
+.viewer figcaption { padding: 10px 14px; font-size: 0.88rem; color: var(--ink-2); }
+.viewer figcaption b { color: var(--ink); font-weight: 600; }
+.pgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 6px; }
+.tile { position: relative; padding: 0; border: 0; border-radius: 8px; overflow: hidden; cursor: pointer;
+  background: var(--surface-2); aspect-ratio: 1; }
+.tile img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.tile span { position: absolute; left: 4px; bottom: 4px; font-size: 0.68rem; background: rgba(10, 14, 16, 0.72);
+  color: #fff; padding: 1px 6px; border-radius: 999px; font-variant-numeric: tabular-nums; }
+.tile[aria-current="true"] { outline: 3px solid var(--accent); outline-offset: -3px; }
+.tile.flag::after { content: ""; position: absolute; top: 5px; right: 5px; width: 9px; height: 9px;
+  border-radius: 50%; background: var(--ring-check); border: 2px solid #fff; }
+.caption { font-size: 0.8rem; color: var(--muted); }
+.multiples { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 10px 12px 6px; min-width: 0; }
+.panel .t { font-size: 0.82rem; font-weight: 600; }
+.panel svg { width: 100%; height: auto; display: block; overflow: visible; }
+.maps { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px; }
+.legend { display: flex; align-items: center; gap: 6px; font-size: 0.76rem; color: var(--muted); flex-wrap: wrap; }
+.legend span.sw { width: 18px; height: 10px; border-radius: 2px; display: inline-block; }
+svg text { fill: var(--muted); font-family: var(--font-body); font-size: 10px; }
+svg .zl { fill: var(--ink-2); font-size: 10.5px; font-weight: 600; }
+.tip { position: fixed; z-index: 50; pointer-events: none; background: var(--ink); color: var(--bg);
+  font-size: 0.8rem; padding: 6px 9px; border-radius: 6px; max-width: 260px; line-height: 1.35; }
+
+@media (max-width: 940px) {
+  .app { grid-template-columns: minmax(0, 640px); gap: 20px; }
+  .side { position: static; }
+}
+@media (max-width: 600px) {
+  .minis { grid-template-columns: 1fr; }
+  .multiples { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dtop { flex-direction: column; align-items: flex-start; }
+  .bigav { width: 84px; height: 84px; }
+  dialog { max-width: 100vw; max-height: 100vh; margin: 0; height: 100%; }
+  .dlg { border-radius: 0; max-height: 100vh; min-height: 100vh; }
+}
+@media (max-width: 420px) { .multiples { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+</style>
+
+<div class="app">
+  <aside class="side" aria-label="About and settings">
+    <div class="brand">
+      <span class="logo" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 10v9.5h13V10" stroke="#fff" stroke-width="2" fill="none" stroke-linejoin="round"/><circle cx="12" cy="14.5" r="2.4" fill="#fff"/></svg></span>
+      <div><p class="eyebrow">Herd feed · prototype</p><h1>Morning Herd Check</h1></div>
+    </div>
+    <p class="lede">Every cow posts her day. The cows that changed most from their own normal come
+      first, after taking out what the whole herd did. Posts are prompts to go and look, never a diagnosis.</p>
+    <section class="box settings" aria-label="Settings">
+      <div class="control">
+        <span class="label" id="dayLabel">Day reviewed (the feed is ready the next morning)</span>
+        <div class="dayrow">
+          <button type="button" class="iconbtn" id="prevDay" aria-label="Previous day"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></button>
+          <output id="dayOut" class="num" aria-live="polite"></output>
+          <button type="button" class="iconbtn" id="nextDay" aria-label="Next day"><svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+        </div>
+        <input type="range" id="day" min="0" max="0" step="1" aria-labelledby="dayLabel">
+      </div>
+      <div class="control">
+        <span class="label" id="setLabel">Sensors on this farm</span>
+        <div class="seg" id="setSeg" role="group" aria-labelledby="setLabel"></div>
+      </div>
+      <div class="control">
+        <span class="label" id="perLabel">Cows I can check per day</span>
+        <div class="seg" id="perSeg" role="group" aria-labelledby="perLabel"></div>
+      </div>
+    </section>
+    <details class="box how">
+      <summary>How it works</summary>
+      <div>
+        <p>Each daily measurement (milk yield; lying time and bouts from the ankle sensor; time at the
+          feed bunk, water-trough visits and walking distance from the location tag; body temperature;
+          neck activity) is compared with the cow's previous 7 days. The herd's shared change that day
+          is subtracted, and the strongest changes are combined into one score.</p>
+        <p>"Check today" is set so that, on average, about the number of cows you chose reach it each
+          day, with half of that budget kept for milk drops alone. Confidence is lower when a cow has
+          little history or a sensor is missing. Cows 11 to 16 have milk records only.</p>
+        <p id="photoHow"></p>
+      </div>
+    </details>
+  </aside>
+
+  <main class="feed">
+    <nav class="box stories" id="stories" aria-label="All cows, most attention first"></nav>
+    <article class="box post" id="barnPost" aria-label="The barn"></article>
+    <div id="learnNote"></div>
+    <div class="sechead"><h2 id="needTitle">Needs a look today</h2><span id="needCount"></span></div>
+    <p class="secnote" id="photoNote"></p>
+    <div id="posts" style="display:flex;flex-direction:column;gap:18px"></div>
+    <div class="sechead"><h2>Doing fine</h2><span id="fineCount"></span></div>
+    <div class="minis" id="minis"></div>
+    <footer>
+      <p>Data: <a href="https://huggingface.co/datasets/neis-lab/mmcows" target="_blank" rel="noopener">MmCows</a>
+        (Vu et al., NeurIPS 2024 Datasets and Benchmarks Track), CC BY-NC-SA 4.0: daily summaries and
+        barn-camera stills. Photos are checked with the dataset team's own trained camera models
+        (<a href="https://github.com/neis-lab/mmcows" target="_blank" rel="noopener">github.com/neis-lab/mmcows</a>); we trained no models.
+        Cow numbers are the dataset's; posts are written for the cows by the prototype.</p>
+      <p>"Checked" marks are kept in this browser only.</p>
+    </footer>
+  </main>
+</div>
+
+<dialog id="prof" aria-labelledby="profName">
+  <div class="dlg">
+    <div class="dtop">
+      <span class="ring bigav" id="profRing"><img id="profImg" alt=""></span>
+      <div>
+        <h2 id="profName"></h2>
+        <div class="chips" id="profChips" style="margin-top:6px"></div>
+        <div class="facts" id="profFacts"></div>
+      </div>
+      <button type="button" class="iconbtn close" id="profClose" aria-label="Close profile"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+    </div>
+    <section class="dsec" id="photoSec">
+      <h3>Her days on camera</h3>
+      <figure class="viewer" id="viewer"><img id="viewImg" alt=""><figcaption id="viewCap"></figcaption></figure>
+      <div class="pgrid" id="pgrid"></div>
+      <p class="caption" id="gridNote"></p>
+    </section>
+    <section class="dsec">
+      <h3 id="weekTitle">Her last days against her own normal</h3>
+      <div class="multiples" id="multiples"></div>
+      <p class="caption">Shaded band: her usual range from her previous 7 days. Orange dot: the day reviewed.</p>
+    </section>
+    <section class="dsec" id="mapBlock">
+      <h3 id="mapTitle"></h3>
+      <div class="maps" id="maps"></div>
+      <div class="legend" id="mapLegend"></div>
+      <p class="caption" id="zoneLine"></p>
+    </section>
+  </div>
+</dialog>
+<div class="tip" id="tip" hidden></div>
+
+<script>
+const D = /*__DATA__*/null;
+const $ = (s) => document.querySelector(s);
+const SETS = Object.keys(D.sets);
+const PH = D.photos || { profiles: {}, moments: {} };
+const STATUS = {
+  check: { label: "Check today", cls: "st-check", ring: "r-check", order: 0 },
+  eye: { label: "Keep an eye", cls: "st-eye", ring: "r-eye", order: 1 },
+  normal: { label: "Normal", cls: "st-normal", ring: "r-ok", order: 2 },
+  none: { label: "Still learning", cls: "st-none", ring: "r-none", order: 3 },
+};
+const ICON = {
+  cam: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13.5" r="3.5"/></svg>',
+  check: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  arrow: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6l-1 6 3 3H7l3-3zM12 13v7"/></svg>',
+  barn: '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5.5 10v9.5h13V10"/><path d="M9.5 19.5v-5h5v5"/></svg>',
+};
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const asDate = (d) => new Date(d + "T12:00:00");
+const shortDay = (d) => asDate(d).toLocaleDateString("en-GB", { day: "2-digit", month: "short" });
+const midDay = (d) => asDate(d).toLocaleDateString("en-GB", { weekday: "short", day: "numeric", month: "short" });
+const signed = (v, unit = "") => v === null ? "n/a" : (v > 0 ? "+" : v < 0 ? "−" : "±") + Math.abs(v) + unit;
+const cowName = (c) => "Cow " + parseInt(c.slice(1), 10);
+const tagged = (c) => c <= "C10";
+const pct = (x) => Math.round(x * 100) + "%";
+
+const scorable = D.days.filter((d) => D.sets["All sensors"].rows.some((r) => r.date === d && r.score !== null));
+const state = { set: "All sensors", day: scorable.includes("2023-08-02") ? "2023-08-02" : scorable.at(-1), perDay: 2, cow: null, view: null };
+
+// "Checked" marks: this browser only
+let checked = {};
+try { checked = JSON.parse(localStorage.getItem("mhc-checked") || "{}"); } catch (e) { checked = {}; }
+const isChecked = (cow) => !!checked[`${state.day}|${cow}`];
+function setChecked(cow, v) {
+  checked[`${state.day}|${cow}`] = v || undefined;
+  try { localStorage.setItem("mhc-checked", JSON.stringify(checked)); } catch (e) { /* storage blocked: keep in memory */ }
+}
+
+function statusOf(r, thr) {
+  const [tm, ta] = thr;
+  if (r.score === null) return "none";
+  if (r.score >= ta || (tm !== null && r.milk !== null && r.milk >= tm)) return "check";
+  if (r.score >= 2) return "eye";
+  return "normal";
+}
+const profile = (cow) => PH.profiles[cow] || "";
+const moment = (cow, d = state.day) => PH.moments[`${cow}|${d}`] || null;
+
+// ---- controls ----
+function buildControls() {
+  $("#setSeg").innerHTML = SETS.map((s) => `<button type="button" data-set="${esc(s)}">${esc(s)}</button>`).join("");
+  $("#perSeg").innerHTML = [1, 2, 3, 4].map((n) => `<button type="button" data-per="${n}">${n}</button>`).join("");
+  const day = $("#day");
+  day.max = scorable.length - 1;
+  $("#setSeg").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { state.set = b.dataset.set; render(); } });
+  $("#perSeg").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) { state.perDay = +b.dataset.per; render(); } });
+  day.addEventListener("input", () => { state.day = scorable[+day.value]; render(); });
+  const step = (k) => { const i = scorable.indexOf(state.day) + k; if (i >= 0 && i < scorable.length) { state.day = scorable[i]; render(); } };
+  $("#prevDay").addEventListener("click", () => step(-1));
+  $("#nextDay").addEventListener("click", () => step(1));
+  const cc = camCheck();
+  $("#photoHow").textContent = cc
+    ? `Photos come from the four barn cameras. Profile photos are from the hand-labelled day (25 July), so the cow is certain. For day photos of cows 1 to 10, her location tag shows where to look. Then the MmCows team's own trained camera models check each photo: a cow finder marks every cow, and the photo is used only if the cow at her tag reads as her number. The same models say what she is doing: lying down, on her feet, eating, drinking or licking. A single still cannot tell walking from standing, so the location tag says whether she was moving. Checked on the hand-labelled day, using model versions that never saw that part of the day: a confirmed photo showed the right cow ${pct(cc.right)} of the time (with the tag alone, the cow in the middle of the photo was her ${pct(cc.before)} of the time), and the behaviour reading matched the hand labels ${pct(cc.behaviour)} of the time. When she was off her usual pattern, up to eight moments are read in the hour that differed most, and the post says what the cameras saw her doing.`
+    : "";
+}
+function camCheck() {
+  const c = PH.camera_check, ic = PH.identity_check;
+  if (!c || !ic) return null;
+  const rule = c.photo_rule[`conf${PH.min_id_conf}_tag`];
+  return rule ? { right: rule.right_when_confirmed, before: ic.centre_is_her, behaviour: c.readers.behaviour_right } : null;
+}
+function lookLine(m) {
+  if (!m || !m.looks || !m.looks.confirmed) return "";
+  const parts = Object.entries(m.looks.counts).map(([k, v]) => `${k} ${v}`).join(", ");
+  return m.looks.confirmed === 1
+    ? ` The cameras saw her once that hour: ${parts.replace(/ 1$/, "")}.`
+    : ` The cameras saw her ${m.looks.confirmed} times that hour: ${parts}.`;
+}
+
+// ---- barn post ----
+function renderBarn() {
+  const h = D.herd[state.day];
+  const set = D.sets[state.set].metrics;
+  const lying = set.includes("lying_min") ? h.lying : null;
+  const trough = set.includes("trough_visits") ? h.trough : null;
+  const hot = h.hours72 >= 15 || (lying !== null && lying <= -45);
+  const stat = (k, v, s) => `<div class="stat"><span class="k">${k}</span><span class="v">${v}</span>${s ? `<span class="s">${s}</span>` : ""}</div>`;
+  const text = hot
+    ? `Barn THI was at or above 72 for ${Math.round(h.hours72)} hours (peak ${h.thi_max.toFixed(1)}).${lying !== null && lying < -20 ? ` The whole herd lay down ${Math.abs(lying)} min less than usual.` : ""} Check cooling and water for the group. The cow posts below already allow for this, so they only show cows that changed more than the herd did.`
+    : `A comfortable day: barn THI averaged ${h.thi_mean.toFixed(1)} with a peak of ${h.thi_max.toFixed(1)}. Nothing herd-wide to act on.`;
+  $("#barnPost").innerHTML = `
+    <header class="ph"><span class="barn-av">${ICON.barn}</span>
+      <div class="who" style="cursor:default"><span><b>The barn</b><small><span class="pin">${ICON.pin} Pinned</span> · ${midDay(state.day)} · barn sensors</small></span></div></header>
+    <div class="pb"><p class="headline">${hot ? "Hot day in here" : "Comfortable day in the barn"}</p><p class="said">${text}</p>
+      <div class="stats">
+        ${stat("Barn THI, mean", h.thi_mean.toFixed(1), `peak ${h.thi_max.toFixed(1)}`)}
+        ${stat("Hours THI ≥ 72", h.hours72.toFixed(1) + " h", "heat stress starts near 72")}
+        ${stat("Herd milk", signed(h.milk, " kg"), "vs usual, median cow")}
+        ${stat("Herd lying", signed(lying, " min"), lying === null ? "needs ankle sensor" : "vs usual, median cow")}
+        ${stat("Trough visits", signed(trough), trough === null ? "needs location tag" : "vs usual, median cow")}
+      </div></div>`;
+}
+
+// ---- feed ----
+let todayRows = [];
+function avatar(cow, cls = "av") {
+  const src = profile(cow);
+  return src ? `<img class="${cls}" src="${src}" alt="" loading="lazy" decoding="async">` : `<span class="${cls}"></span>`;
+}
+function photoBlock(r) {
+  const m = moment(r.cow);
+  const name = cowName(r.cow);
+  if (m) {
+    return `<figure class="shot"><img src="${m.file}" width="720" height="540" loading="lazy" decoding="async" alt="${esc(`${name} at ${m.clock}, ${m.doing} (barn camera)`)}">
+      ${m.tag ? `<span class="ptag" style="left:${(m.tag[0] * 100).toFixed(1)}%;top:${(m.tag[1] * 100).toFixed(1)}%" aria-hidden="true">${esc(name)}</span>` : ""}
+      <figcaption><span class="pill"><b>${m.clock}</b> · ${esc(m.doing)}</span><span class="pill">${ICON.check}Camera-checked</span></figcaption></figure>`;
+  }
+  const why = tagged(r.cow) ? "The cameras could not confirm her this day" : "No location tag, so no photo from this day";
+  return profile(r.cow) ? `<figure class="shot profile"><img src="${profile(r.cow)}" loading="lazy" decoding="async" alt="${esc(name)}, profile photo">
+    <figcaption><span class="pill">Profile photo · ${why}</span></figcaption></figure>` : "";
+}
+function renderFeed() {
+  const S = D.sets[state.set];
+  const thr = S.thr[state.perDay];
+  todayRows = S.rows.filter((r) => r.date === state.day).map((r) => ({ ...r, st: statusOf(r, thr) }))
+    .sort((a, b) => STATUS[a.st].order - STATUS[b.st].order || (b.score ?? -1) - (a.score ?? -1));
+  const flagged = todayRows.filter((r) => r.st === "check" || r.st === "eye");
+  const fine = todayRows.filter((r) => !flagged.includes(r));
+  const milkOnly = (cow) => !tagged(cow) && state.set !== "Milk only";
+
+  $("#stories").innerHTML = todayRows.map((r) => `
+    <button type="button" class="story" data-cow="${r.cow}" aria-label="${cowName(r.cow)}: ${STATUS[r.st].label}${isChecked(r.cow) ? ", checked" : ""}">
+      <span class="ring ${STATUS[r.st].ring}${isChecked(r.cow) ? " seen" : ""}">${avatar(r.cow, "")}</span>
+      <span class="nm">${cowName(r.cow)}</span></button>`).join("");
+
+  const nCheck = flagged.filter((r) => r.st === "check").length;
+  $("#needCount").textContent = `${nCheck} to check · ${flagged.length - nCheck} to keep an eye on`;
+  const hist = todayRows.map((r) => r.hist).sort((a, b) => a - b)[Math.floor(todayRows.length / 2)];
+  $("#learnNote").innerHTML = hist < 5
+    ? `<div class="note learn"><b>Still learning these cows.</b> Only ${hist} days of history so far, so their normal is not settled and posts are less reliable. The feed steadies after about 5 days.</div>` : "";
+  const cc = camCheck();
+  $("#photoNote").textContent = flagged.length && cc
+    ? `Photos: barn cameras. Each one is checked by the camera models: the cow at her location tag reads as her number. On the hand-labelled day such a photo was the right cow ${pct(cc.right)} of the time.` : "";
+
+  $("#posts").innerHTML = flagged.length ? flagged.map((r) => {
+    const m = moment(r.cow);
+    const done = isChecked(r.cow);
+    const said = r.said.length ? r.said : ["Several small changes together, none big on its own."];
+    return `<article class="box post${done ? " done" : ""}" id="post-${r.cow}" aria-label="${cowName(r.cow)}">
+      <header class="ph">
+        <button type="button" class="who" data-cow="${r.cow}">${avatar(r.cow)}<span><b>${cowName(r.cow)}</b><small>${midDay(state.day)} · ${r.conf} confidence${milkOnly(r.cow) ? " · milk only" : ""}</small></span></button>
+        <span class="chip ${done ? "st-done" : STATUS[r.st].cls}">${done ? "Checked" : STATUS[r.st].label}</span>
+      </header>
+      ${photoBlock(r)}
+      <div class="pb">
+        <p class="headline">${esc(r.headline)}</p>
+        <div class="said">${said.map((x) => `<p>${esc(x)}</p>`).join("")}</div>
+        ${m && m.why ? `<p class="camline">${ICON.cam}<span>Barn camera, ${m.clock}: ${esc(m.why)}${esc(lookLine(m))}</span></p>` : ""}
+        ${r.check ? `<p class="todo"><b>Suggested check:</b> ${esc(r.check)}</p>` : ""}
+      </div>
+      <div class="pf">
+        <button type="button" class="act" data-act="check" data-cow="${r.cow}" aria-pressed="${done}">${ICON.check}${done ? "Checked" : "Mark as checked"}</button>
+        <button type="button" class="act" data-act="profile" data-cow="${r.cow}">See her profile ${ICON.arrow}</button>
+      </div>
+    </article>`;
+  }).join("") : `<div class="empty">No cow stands out from her own normal on this day.</div>`;
+
+  $("#fineCount").textContent = `${fine.length} cows`;
+  $("#minis").innerHTML = fine.map((r) => {
+    const m = moment(r.cow);
+    const thumb = m ? m.file : profile(r.cow);
+    const line = r.st === "none" ? "Still settling in: not enough days yet to know my normal." : r.plain;
+    return `<button type="button" class="box mini" data-cow="${r.cow}">
+      ${thumb ? `<img class="mthumb" src="${thumb}" alt="" loading="lazy" decoding="async">` : `<span class="mthumb"></span>`}
+      <span class="mb"><span class="mh">${avatar(r.cow, "av")}<b>${cowName(r.cow)}</b><span class="chip ${STATUS[r.st].cls}">${STATUS[r.st].label}</span></span>
+      <span class="mt">${esc(line)}${m ? ` Seen at ${m.clock}, ${esc(m.doing)}.` : ""}</span></span></button>`;
+  }).join("");
+}
+
+// ---- small charts ----
+function niceTicks(lo, hi, n = 4) {
+  const span = hi - lo || 1, raw = span / n, mag = 10 ** Math.floor(Math.log10(raw));
+  let step = [1, 2, 2.5, 5, 10].map((m) => m * mag).find((s) => s >= raw);
+  let t = [];
+  for (let tries = 0; tries < 3; tries++) {
+    t = []; for (let v = Math.ceil(lo / step) * step; v <= hi + 1e-9; v += step) t.push(+v.toFixed(6));
+    if (t.length >= 3) break;
+    step /= 2;
+  }
+  const dec = step >= 1 ? 0 : Math.min(3, Math.ceil(-Math.log10(step) - 1e-9));
+  return { t, dec };
+}
+const fmtNum = (v, dec) => v === null ? "–" : v.toLocaleString("en-GB", { minimumFractionDigits: dec, maximumFractionDigits: dec });
+
+function chart(metric) {
+  const spec = D.metrics[metric];
+  const ser = D.series[metric][state.cow];
+  if (!ser) return "";
+  const end = D.days.indexOf(state.day);
+  const pts = ser.slice(0, end + 1).map(([v, b, s], i) => ({ i, d: D.days[i], v, b, lo: b === null ? null : Math.max(0, b - 2 * s), hi: b === null ? null : b + 2 * s }));
+  if (!pts.some((p) => p.v !== null)) return "";
+  const W = 300, H = 132, L = 40, R = 8, T = 8, B = 20;
+  const vals = pts.flatMap((p) => [p.v, p.lo, p.hi]).filter((x) => x !== null);
+  let lo = Math.min(...vals), hi = Math.max(...vals);
+  const pad = (hi - lo) * 0.08 || Math.abs(hi) * 0.05 || 1; lo -= pad; hi += pad;
+  const x = (i) => L + (end === 0 ? 0 : (i / end) * (W - L - R));
+  const y = (v) => T + (1 - (v - lo) / (hi - lo)) * (H - T - B);
+  const { t: ticks, dec: tdec } = niceTicks(lo, hi);
+  const band = pts.filter((p) => p.lo !== null);
+  const area = band.length ? `<path d="M${band.map((p) => `${x(p.i)},${y(p.hi)}`).join("L")}L${band.slice().reverse().map((p) => `${x(p.i)},${y(p.lo)}`).join("L")}Z" style="fill:var(--band)"/>` : "";
+  const segs = []; let cur = [];
+  pts.forEach((p) => { if (p.v === null) { if (cur.length) segs.push(cur); cur = []; } else cur.push(p); });
+  if (cur.length) segs.push(cur);
+  const line = segs.map((s) => `<path d="M${s.map((p) => `${x(p.i)},${y(p.v)}`).join("L")}" style="fill:none;stroke:var(--accent);stroke-width:2"/>`).join("");
+  const unit = spec.unit ? " " + spec.unit : "";
+  const dots = pts.filter((p) => p.v !== null).map((p) => {
+    const today = p.d === state.day;
+    const tip = `${midDay(p.d)}<br>${esc(spec.label)}: <b>${fmtNum(p.v, spec.decimals)}${esc(unit)}</b>${p.b !== null ? `<br>her usual: ${fmtNum(p.b, spec.decimals)}${esc(unit)}` : ""}`;
+    return `<circle cx="${x(p.i)}" cy="${y(p.v)}" r="${today ? 5 : 3.2}" style="fill:${today ? "var(--mark)" : "var(--accent)"};stroke:var(--surface);stroke-width:1.5" data-tip="${esc(tip)}"/>`;
+  }).join("");
+  const grid = ticks.map((t) => `<line x1="${L}" x2="${W - R}" y1="${y(t)}" y2="${y(t)}" style="stroke:var(--line);stroke-width:1"/><text x="${L - 6}" y="${y(t) + 3}" text-anchor="end">${fmtNum(t, tdec)}</text>`).join("");
+  const step = Math.max(1, Math.ceil(end / 4));
+  const xl = pts.filter((p) => p.i % step === 0 || p.i === end).map((p) => `<text x="${x(p.i)}" y="${H - 5}" text-anchor="middle">${shortDay(p.d)}</text>`).join("");
+  return `<div class="panel"><div class="t">${esc(spec.label[0].toUpperCase() + spec.label.slice(1))}${spec.unit ? ` (${esc(spec.unit)})` : ""}</div>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(spec.label)} for ${cowName(state.cow)}">${grid}${area}${line}${dots}${xl}</svg></div>`;
+}
+
+// ---- barn maps ----
+const ZONES = [
+  { name: "Feed bunk", x: -8.79, x2: 10.42, y: -8.3, y2: -6.16 },
+  { name: "Stalls", x: -4.0, x2: 6.27, y: -2.375, y2: 2.375 },
+  { name: "Water", x: 9.82, x2: 10.42, y: -0.9, y2: 0.9 },
+  { name: "Water", x: -9.09, x2: -8.49, y: -0.9, y2: 0.9, nolabel: true },
+  { name: "Pen", x: -8.79, x2: 10.42, y: -6.46, y2: 5.33, nolabel: true },
+];
+function cellsFor(cow, dayList) {
+  const acc = new Map();
+  dayList.forEach((d) => (D.positions[`${cow}|${d}`] || []).forEach(([a, b, m]) => acc.set(`${a},${b}`, (acc.get(`${a},${b}`) || 0) + m / dayList.length)));
+  return acc;
+}
+function barn(cells, vmax, title) {
+  const k = 18, X0 = -10, X1 = 11, Y0 = -9, Y1 = 6, L = 26, B = 22, T = 6;
+  const W = L + (X1 - X0) * k + 6, H = T + (Y1 - Y0) * k + B;
+  const px = (v) => L + (v - X0) * k, py = (v) => T + (Y1 - v) * k;
+  const shade = (m) => `var(--s${Math.min(6, 1 + Math.floor((m / vmax) * 6 * 0.999))})`;
+  let rects = "";
+  cells.forEach((m, key) => {
+    const [a, b] = key.split(",").map(Number);
+    rects += `<rect x="${px(a)}" y="${py(b + 1)}" width="${k}" height="${k}" style="fill:${shade(m)}" data-tip="${Math.round(m)} min in this square metre"/>`;
+  });
+  const zones = ZONES.map((z) => `<rect x="${px(z.x)}" y="${py(z.y2)}" width="${(z.x2 - z.x) * k}" height="${(z.y2 - z.y) * k}" style="fill:none;stroke:var(--ink-2);stroke-width:1.2"/>` +
+    (z.nolabel ? "" : `<text class="zl" x="${px((z.x + z.x2) / 2)}" y="${py(z.y2) - 4}" text-anchor="middle">${z.name}</text>`)).join("");
+  let axes = "";
+  for (let v = -10; v <= 10; v += 5) axes += `<text x="${px(v)}" y="${H - 6}" text-anchor="middle">${v}</text>`;
+  for (let v = -5; v <= 5; v += 5) axes += `<text x="${L - 6}" y="${py(v) + 3}" text-anchor="end">${v}</text>`;
+  return `<div class="panel"><div class="t">${esc(title)}</div><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(title)}">${rects}${zones}${axes}<text x="${px(7.5)}" y="${H - 6}" text-anchor="middle">metres</text></svg></div>`;
+}
+
+// ---- profile ----
+const dlg = $("#prof");
+function showView(d) {
+  const cow = state.cow, m = moment(cow, d);
+  state.view = d;
+  if (!m) return;
+  $("#viewImg").src = m.file;
+  $("#viewImg").alt = `${cowName(cow)} on ${midDay(d)} at ${m.clock}, ${m.doing} (barn camera)`;
+  $("#viewCap").innerHTML = `<b>${midDay(d)}, ${m.clock}</b> · ${esc(m.doing)}, camera-checked${m.why ? `. ${esc(m.why)}${esc(lookLine(m))}` : ""}`;
+  document.querySelectorAll("#pgrid .tile").forEach((t) => t.setAttribute("aria-current", t.dataset.day === d ? "true" : "false"));
+}
+function renderProfile() {
+  const cow = state.cow;
+  const r = todayRows.find((x) => x.cow === cow);
+  const st = r ? r.st : "none";
+  $("#profName").textContent = cowName(cow);
+  $("#profImg").src = profile(cow);
+  $("#profImg").alt = `${cowName(cow)}, profile photo`;
+  $("#profRing").className = `ring bigav ${STATUS[st].ring}`;
+  $("#profChips").innerHTML = `<span class="chip ${STATUS[st].cls}">${STATUS[st].label} on ${midDay(state.day)}</span>${r ? `<span class="chip st-none">${r.conf} confidence</span>` : ""}`;
+  const milk = D.series.milk_kg[cow] ? D.series.milk_kg[cow][D.days.indexOf(state.day)] : null;
+  $("#profFacts").innerHTML = [
+    `Farm ID ${D.herd_ids[cow] || "–"} · tag number ${cow}`,
+    tagged(cow) ? "Wears a location tag, an ankle sensor, a body-temperature sensor and a neck sensor" : "Milk records only (no wearables)",
+    milk && milk[1] !== null ? `Usual milk: ${milk[1].toFixed(1)} kg a day` : "",
+  ].filter(Boolean).map((x) => `<span>${esc(x)}</span>`).join("");
+
+  // photos up to the day reviewed, newest first
+  const idx = D.days.indexOf(state.day);
+  const days = D.days.slice(0, idx + 1).filter((d) => moment(cow, d)).reverse();
+  $("#photoSec").hidden = !days.length;
+  if (days.length) {
+    const flagDays = new Set(D.sets["All sensors"].rows.filter((x) => x.cow === cow && x.score !== null && x.score >= 2).map((x) => x.date));
+    $("#pgrid").innerHTML = days.map((d) => `<button type="button" class="tile${flagDays.has(d) ? " flag" : ""}" data-day="${d}" aria-label="${midDay(d)}${flagDays.has(d) ? ", unusual day" : ""}"><img src="${moment(cow, d).file}" alt="" loading="lazy" decoding="async"><span>${shortDay(d)}</span></button>`).join("");
+    $("#gridNote").textContent = "Orange dot: a day she was off her usual pattern (all sensors). On those days the photo comes from the hour that differed most.";
+    showView(days.includes(state.day) ? state.day : days[0]);
+  }
+
+  const metrics = D.sets[state.set].metrics;
+  $("#weekTitle").textContent = `${cowName(cow)}: her last days against her own normal`;
+  $("#multiples").innerHTML = metrics.map(chart).join("");
+  const showMap = tagged(cow) && state.set !== "Milk only" && state.set !== "Milk + ankle";
+  $("#mapBlock").hidden = !showMap;
+  if (showMap) {
+    const prev = D.days.slice(Math.max(0, idx - 7), idx);
+    const today = cellsFor(cow, [state.day]), usual = cellsFor(cow, prev);
+    const vmax = Math.max(1, ...today.values(), ...usual.values());
+    $("#mapTitle").textContent = "Where she spent her time";
+    $("#maps").innerHTML = barn(today, vmax, midDay(state.day)) + barn(usual, vmax, `Her usual day (average of previous ${prev.length} days)`);
+    $("#mapLegend").innerHTML = `<span>0 min</span>${[1, 2, 3, 4, 5, 6].map((i) => `<span class="sw" style="background:var(--s${i})"></span>`).join("")}<span>${Math.round(vmax)} min per square metre</span>`;
+    const z = D.zones[`${cow}|${state.day}`];
+    $("#zoneLine").textContent = z ? `On ${midDay(state.day)}: ${z[0]} min at the feed bunk, ${z[1]} min in the stalls, ${z[2]} min near water, ${z[3]} min in the alley.` : "";
+  }
+}
+function openProfile(cow) {
+  state.cow = cow;
+  renderProfile();
+  document.querySelectorAll(".story").forEach((s) => s.setAttribute("aria-current", s.dataset.cow === cow ? "true" : "false"));
+  if (!dlg.open) { dlg.append(tip); dlg.showModal(); }
+  $(".dlg").scrollTop = 0;
+}
+dlg.addEventListener("close", () => { document.body.append(tip); tip.hidden = true; });
+dlg.addEventListener("click", (e) => { if (e.target === dlg) dlg.close(); });
+$("#profClose").addEventListener("click", () => dlg.close());
+$("#pgrid").addEventListener("click", (e) => { const t = e.target.closest(".tile"); if (t) showView(t.dataset.day); });
+
+// ---- clicks in the feed ----
+document.querySelector(".feed").addEventListener("click", (e) => {
+  const act = e.target.closest("[data-act]");
+  if (act && act.dataset.act === "check") {
+    const cow = act.dataset.cow; setChecked(cow, !isChecked(cow)); renderFeed(); return;
+  }
+  const c = e.target.closest("[data-cow]");
+  if (c) openProfile(c.dataset.cow);
+});
+
+// ---- tooltip ----
+const tip = $("#tip");
+document.addEventListener("pointerover", (e) => { const t = e.target.closest("[data-tip]"); if (!t) return; tip.innerHTML = t.dataset.tip; tip.hidden = false; });
+document.addEventListener("pointermove", (e) => {
+  if (tip.hidden) return;
+  const pad = 14, w = tip.offsetWidth, h = tip.offsetHeight;
+  tip.style.left = Math.min(e.clientX + pad, innerWidth - w - 8) + "px";
+  tip.style.top = Math.max(8, e.clientY - h - pad) + "px";
+});
+document.addEventListener("pointerout", (e) => { if (e.target.closest("[data-tip]")) tip.hidden = true; });
+
+function render() {
+  document.querySelectorAll("#setSeg button").forEach((b) => b.setAttribute("aria-pressed", b.dataset.set === state.set));
+  document.querySelectorAll("#perSeg button").forEach((b) => b.setAttribute("aria-pressed", +b.dataset.per === state.perDay));
+  const i = scorable.indexOf(state.day);
+  $("#day").value = i;
+  $("#prevDay").disabled = i <= 0;
+  $("#nextDay").disabled = i >= scorable.length - 1;
+  $("#dayOut").textContent = midDay(state.day);
+  renderBarn();
+  renderFeed();
+  if (dlg.open && state.cow) renderProfile();
+}
+buildControls();
+render();
+</script>

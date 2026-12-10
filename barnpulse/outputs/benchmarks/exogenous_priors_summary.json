@@ -1,0 +1,195 @@
+{
+  "generated_at": "2026-11-14T23:20:08.685340",
+  "site": "Arlington WI Dairy Research Station (43.30\u00b0N, -89.38\u00b0W)",
+  "study_window": {
+    "start": "2023-07-21",
+    "end": "2023-08-04",
+    "fetch_start": "2023-07-18"
+  },
+  "schema": {
+    "exogenous_env_hourly": {
+      "rows": 432,
+      "date_range": [
+        "2023-07-18",
+        "2023-08-04"
+      ],
+      "key_columns": [
+        "datetime_local",
+        "date",
+        "hour",
+        "temp_c",
+        "rh_pct",
+        "wind_mps",
+        "solar_wm2",
+        "vpd_kpa",
+        "outdoor_thi",
+        "thi_band",
+        "thi_above_68",
+        "thi_above_70p5",
+        "indoor_thi_est",
+        "indoor_thi_lag5h",
+        "pm2_5",
+        "pm10",
+        "ozone",
+        "us_aqi",
+        "smoke_stress_flag",
+        "pm25_lag6h",
+        "pm25_lag24h",
+        "pm25_lag48h",
+        "pm25_lag72h",
+        "pm25_rolling24h_mean",
+        "barn_solar_load_wm2",
+        "wind_cooling_idx",
+        "pressure_hpa",
+        "pressure_delta_6h",
+        "crepuscular_weight",
+        "daylight_hours",
+        "env_heat_smoke_load_idx"
+      ]
+    },
+    "exogenous_env_daily": {
+      "rows": 18,
+      "key_columns": [
+        "date",
+        "temp_c_mean",
+        "temp_c_max",
+        "temp_c_min",
+        "rh_pct_mean",
+        "wind_mps_mean",
+        "solar_wm2_sum",
+        "vpd_kpa_mean",
+        "outdoor_thi_mean",
+        "outdoor_thi_max",
+        "thi_above_68_sum",
+        "indoor_thi_est_mean",
+        "indoor_thi_est_max",
+        "indoor_thi_lag5h_mean",
+        "pm2_5_mean",
+        "pm2_5_max",
+        "pm10_mean",
+        "ozone_mean",
+        "us_aqi_max",
+        "smoke_stress_hours",
+        "pm25_lag24h_mean",
+        "pm25_lag48h_mean",
+        "barn_solar_load_wm2_sum",
+        "env_heat_smoke_load_idx_max",
+        "env_heat_smoke_load_idx_mean",
+        "crepuscular_weight_sum",
+        "daylight_hours_mean",
+        "pressure_delta_6h_min",
+        "thi_band_daily",
+        "heat_wave_flag"
+      ]
+    },
+    "cow_genetic_lifecycle_priors": {
+      "rows": 240,
+      "cows": [
+        "C01",
+        "C02",
+        "C03",
+        "C04",
+        "C05",
+        "C06",
+        "C07",
+        "C08",
+        "C09",
+        "C10",
+        "C11",
+        "C12",
+        "C13",
+        "C14",
+        "C15",
+        "C16"
+      ],
+      "dates": [
+        "2023-07-21",
+        "2023-07-22",
+        "2023-07-23",
+        "2023-07-24",
+        "2023-07-25",
+        "2023-07-26",
+        "2023-07-27",
+        "2023-07-28",
+        "2023-07-29",
+        "2023-07-30",
+        "2023-07-31",
+        "2023-08-01",
+        "2023-08-02",
+        "2023-08-03",
+        "2023-08-04"
+      ],
+      "key_columns": [
+        "cow",
+        "date",
+        "lactation_parity_est",
+        "dim_causal",
+        "repro_status",
+        "dnb_flag",
+        "pregnant_flag",
+        "days_since_last_bred",
+        "estrous_21d_clock_prior",
+        "wood_expected_norm_yield",
+        "parity_hoof_prior",
+        "thi_onset_prior",
+        "prior_hoof_count_causal",
+        "prior_udder_count_causal",
+        "prior_sole_fracture_causal",
+        "milk_kg_today",
+        "cdcb_pta_lameness",
+        "cdcb_pta_heat_tol",
+        "cdcb_pta_dpr"
+      ]
+    }
+  },
+  "sanity_checks": {
+    "wildfire_smoke_jul24_25": {
+      "pm25_max_ugm3": 51.3,
+      "us_aqi_max": 126.0,
+      "smoke_stress_flag_hours": 24,
+      "note": "Real Jul 24-25 2023 Canadian wildfire smoke event: PM2.5 expected ~50-51 ug/m3"
+    },
+    "heat_wave_jul27": {
+      "outdoor_thi_max": 80.89752,
+      "heat_wave_flag": 1,
+      "note": "Jul 27 known herd heat stress event (THI>=78 expected)"
+    },
+    "study_thi_summary": {
+      "thi_days_above_68": 15,
+      "thi_days_above_78_severe": 5,
+      "total_study_days": 15
+    },
+    "c08_lifecycle_jul25": {
+      "dnb_flag": 1,
+      "estrous_21d_clock_prior": 0.0,
+      "note": "C08 is DNB=1 \u2192 estrous_21d_clock_prior must be 0.0"
+    },
+    "c09_estrous_jul29": {
+      "estrous_21d_clock_prior": 0.05,
+      "note": "C09 Jul 29 known estrus event \u2014 expect high prior (\u2265 0.35)"
+    },
+    "open_cows_with_estrous_prior_jul25": [
+      {
+        "cow": "C09",
+        "repro_status": "Open",
+        "estrous_21d_clock_prior": 0.05,
+        "dnb_flag": 0
+      },
+      {
+        "cow": "C15",
+        "repro_status": "Open",
+        "estrous_21d_clock_prior": 0.05,
+        "dnb_flag": 0
+      }
+    ]
+  },
+  "citations": {
+    "thi": "Zimbelman et al. (2009) J. Dairy Sci. 92:2984-2994; NRC (1971)",
+    "milk_loss": "St-Pierre et al. (2003) J. Dairy Sci. 86:1876-1885 (THI\u226568 onset, $1.50/kg milk loss)",
+    "smoke": "Beaupied et al. (2022) J. Dairy Sci. 105:7513-7525 (PM2.5 & rumination)",
+    "wood_curve": "Wood (1967) Nature 216:164-165; CDCB Holstein lactation parameters",
+    "hoof_prior": "CDCB herd analysis: parity-based hoof care frequency rates",
+    "estrous_clock": "Boivin et al. (2020) J. Dairy Sci.; standard 21d bovine estrous cycle",
+    "thi_onset": "Zimbelman et al. (2009): THI\u226568 multiparous peak-lactation onset"
+  }
+}

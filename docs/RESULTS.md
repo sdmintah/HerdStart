@@ -94,4 +94,10 @@ wearables. Cameras did well on lying and feeding but poorly on drinking and walk
 Over the full study, camera measures tracked the wearables only moderately: for lying time,
 r = 0.58 day to day within a cow. In the simulated tests, cameras plus milk records caught far fewer
 illness-like days than wearables did (51% vs 100%), because they have no body temperature.
+
+This was a test, and its limitation is the point: cameras can't see body temperature. That is why we
+propose infrared (thermal) cameras rather than more wearables. The camera-first model in
+[`barnpulse/`](../barnpulse/) shows the same pattern. It learns the sensor welfare score well
+(AUROC about 0.80–0.92), but on its own it catches only 10–27% of simulated problem days (moderate severity; the full rig with wearables catches 49–100%) at a 10%
+false-alarm rate.
 Sources: `results/09_camera_vs_wearable.csv`, `results/24_camera_only_report.txt`.

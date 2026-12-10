@@ -1,0 +1,33 @@
+{
+  "nyquist_note": "10.0 Hz neck IMU (Nyquist 5.0 Hz) resolves fundamental chew f1 [0.85-1.50 Hz] + bilateral jaw harmonic f2 [1.75-2.75 Hz]; cameras at 15s (0.067 Hz) cannot count chews directly and require teacher-student distillation.",
+  "full_day_count": 130,
+  "daily_rumination_min_stats": {
+    "mean": 347.4,
+    "median": 353.0,
+    "p25": 298.5,
+    "p75": 397.5,
+    "healthy_dairy_literature_ref_min": [
+      380,
+      560
+    ]
+  },
+  "nocturnal_share_median_pct": 44.4,
+  "jul25_behavior_specificity": {
+    "detected_rumination_share_by_gt_behavior_pct": {
+      "lying": 62.57,
+      "standing": 37.23,
+      "walking": 0.16,
+      "drinking": 0.03
+    },
+    "lying_plus_standing_share_pct": 99.8,
+    "false_positive_rate_during_walk_feeddn_drink_pct": 0.36
+  },
+  "post_prandial_physiology_check": {
+    "rumination_rate_15_90m_after_feeding_pct": 36.5,
+    "rumination_rate_gt_180m_after_feeding_pct": 41.7
+  },
+  "heat_wave_suppression_check": {
+    "afternoon_rumination_cool_days_min": 90.0,
+    "afternoon_rumination_peak_heat_days_min": 84.4
+  }
+}

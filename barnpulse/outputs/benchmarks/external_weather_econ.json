@@ -1,0 +1,602 @@
+{
+  "metadata": {
+    "location_name": "Arlington Agricultural Research Station Dairy (WI)",
+    "latitude": 43.3,
+    "longitude": -89.38,
+    "timezone": "America/Chicago",
+    "thi_formula": "NRC (1971) / Zimbelman et al. (2009): (1.8*T_c + 32) - (0.55 - 0.0055*RH)*(1.8*T_c - 26)",
+    "archive_window": [
+      "2023-07-19",
+      "2023-08-06"
+    ],
+    "study_window": [
+      "2023-07-22",
+      "2023-08-03"
+    ]
+  },
+  "weather_validation": {
+    "matched_hours": 332,
+    "outdoor_vs_indoor_pearson_r": 0.9227,
+    "raw_outdoor_mae_thi": 1.842,
+    "mean_indoor_minus_outdoor_thi": 1.106,
+    "overnight_00_05_mean_offset_thi": 1.535,
+    "evening_18_23_mean_offset_thi": 2.635,
+    "causal_offset_mae_thi_jul22_aug04": 1.327,
+    "causal_offset_rmse_thi_jul22_aug04": 1.927,
+    "live_forecast_fetch_status": "ok",
+    "live_forecast_generated_at": "2026-11-14 00:45:02"
+  },
+  "study_date_48h_outlooks": {
+    "2023-07-22": {
+      "window_start": "2023-07-22 05:00",
+      "window_end": "2023-07-24 04:00",
+      "hours_count": 48,
+      "outdoor_thi_max": 74.14,
+      "outdoor_thi_mean": 67.87,
+      "indoor_thi_est_max": 76.18,
+      "indoor_thi_est_mean": 69.76,
+      "indoor_thi_est_overnight_min": 62.24,
+      "hours_thi_ge_68": 27,
+      "hours_thi_ge_72": 18,
+      "hours_thi_ge_79": 0,
+      "peak_band": "moderate",
+      "overnight_recovery_risk": true,
+      "lit_est_milk_loss_kg_per_cow_day": 0.61
+    },
+    "2023-07-23": {
+      "window_start": "2023-07-23 05:00",
+      "window_end": "2023-07-25 04:00",
+      "hours_count": 48,
+      "outdoor_thi_max": 75.35,
+      "outdoor_thi_mean": 69.41,
+      "indoor_thi_est_max": 77.15,
+      "indoor_thi_est_mean": 70.69,
+      "indoor_thi_est_overnight_min": 63.17,
+      "hours_thi_ge_68": 34,
+      "hours_thi_ge_72": 19,
+      "hours_thi_ge_79": 0,
+      "peak_band": "moderate",
+      "overnight_recovery_risk": true,
+      "lit_est_milk_loss_kg_per_cow_day": 1.32
+    },
+    "2023-07-24": {
+      "window_start": "2023-07-24 05:00",
+      "window_end": "2023-07-26 04:00",
+      "hours_count": 48,
+      "outdoor_thi_max": 78.06,
+      "outdoor_thi_mean": 72.24,
+      "indoor_thi_est_max": 79.59,
+      "indoor_thi_est_mean": 73.48,
+      "indoor_thi_est_overnight_min": 63.17,
+      "hours_thi_ge_68": 45,
+      "hours_thi_ge_72": 33,
+      "hours_thi_ge_79": 4,
+      "peak_band": "severe",
+      "overnight_recovery_risk": true,
+      "lit_est_milk_loss_kg_per_cow_day": 1.79
+    },
+    "2023-07-25": {
+      "window_start": "2023-07-25 05:00",
+      "window_end": "2023-07-27 04:00",
+      "hours_count": 48,
+      "outdoor_thi_max": 81.27,
+      "outdoor_thi_mean": 74.1,
+      "indoor_thi_est_max": 82.77,
+      "indoor_thi_est_mean": 75.37,
+      "indoor_thi_est_overnight_min": 68.53,
+      "hours_thi_ge_68": 48,
+      "hours_thi_ge_72": 38,
+      "hours_thi_ge_79": 11,
+      "peak_band": "severe",
+      "overnight_recovery_risk": true,
+      "lit_est_milk_loss_kg_per_cow_day": 2.15
+    },
+    "2023-07-26": {
+      "window_start": "2023-07-26 05:00",
+      "window_end": "2023-07-28 04:00",
+      "hours_count": 48,
+      "outdoor_thi_max": 81.27,
+      "outdoor_thi_mean": 75.06,
+      "indoor_thi_est_max": 82.77,
+      "indoor_thi_est_mean": 76.14,
+      "indoor_thi_est_overnight_min": 68.86,
+      "hours_thi_ge_68": 48,
+      "hours_thi_ge_72": 37,
+      "hours_thi_ge_79": 16,
+      "peak_band": "severe",
+      "overnight_recovery_risk": true,
+      "lit_est_milk_loss_kg_per_cow_day": 2.31
+    },
+    "2023-07-27": {
+      "window_start": "2023-07-27 05:00",
+      "window_end": "2023-07-29 04:00",
+      "hours_count": 48,
+      "outdoor_thi_max": 80.9,
+      "outdoor_thi_mean": 74.67,
+      "indoor_thi_est_max": 82.03,
+      "indoor_thi_est_mean": 75.56,
+      "indoor_thi_est_overnight_min": 68.11,
+      "hours_thi_ge_68": 48,
+      "hours_thi_ge_72": 36,
+      "hours_thi_ge_79": 15,
+      "peak_band": "severe",
+      "overnight_recovery_risk": true,
+      "lit_est_milk_loss_kg_per_cow_day": 2.19
+    },
+    "2023-07-28": {
+      "window_start": "2023-07-28 05:00",
+      "window_end": "2023-07-30 04:00",
+      "hours_count": 48,
+      "outdoor_thi_max": 80.8,
+      "outdoor_thi_mean": 71.28,
+      "indoor_thi_est_max": 81.5,
+      "indoor_thi_est_mean": 72.17,
+      "indoor_thi_est_overnight_min": 61.05,
+      "hours_thi_ge_68": 40,
+      "hours_thi_ge_72": 25,
+      "hours_thi_ge_79": 6,
+      "peak_band": "severe",
+      "overnight_recovery_risk": true,
+      "lit_est_milk_loss_kg_per_cow_day": 1.61
+    },
+    "2023-07-29": {
+      "window_start": "2023-07-29 05:00",
+      "window_end": "2023-07-31 04:00",
+      "hours_count": 48,
+      "outdoor_thi_max": 74.25,
+      "outdoor_thi_mean": 67.57,
+      "indoor_thi_est_max": 76.26,
+      "indoor_thi_est_mean": 68.43,
+      "indoor_thi_est_overnight_min": 60.29,
+      "hours_thi_ge_68": 27,
+      "hours_thi_ge_72": 13,
+      "hours_thi_ge_79": 0,
+      "peak_band": "moderate",
+      "overnight_recovery_risk": false,
+      "lit_est_milk_loss_kg_per_cow_day": 0.47
+    },
+    "2023-07-30": {
+      "window_start": "2023-07-30 05:00",
+      "window_end": "2023-08-01 04:00",
+      "hours_count": 48,
+      "outdoor_thi_max": 71.77,
+      "outdoor_thi_mean": 65.99,
+      "indoor_thi_est_max": 73.33,
+      "indoor_thi_est_mean": 66.85,
+      "indoor_thi_est_overnight_min": 59.48,
+      "hours_thi_ge_68": 22,
+      "hours_thi_ge_72": 8,
+      "hours_thi_ge_79": 0,
+      "peak_band": "moderate",
+      "overnight_recovery_risk": false,
+      "lit_est_milk_loss_kg_per_cow_day": 0.3
+    },
+    "2023-07-31": {
+      "window_start": "2023-07-31 05:00",
+      "window_end": "2023-08-02 04:00",
+      "hours_count": 48,
+      "outdoor_thi_max": 74.64,
+      "outdoor_thi_mean": 67.92,
+      "indoor_thi_est_max": 76.4,
+      "indoor_thi_est_mean": 68.82,
+      "indoor_thi_est_overnight_min": 59.4,
+      "hours_thi_ge_68": 30,
+      "hours_thi_ge_72": 16,
+      "hours_thi_ge_79": 0,
+      "peak_band": "moderate",
+      "overnight_recovery_risk": true,
+      "lit_est_milk_loss_kg_per_cow_day": 0.55
+    },
+    "2023-08-01": {
+      "window_start": "2023-08-01 05:00",
+      "window_end": "2023-08-03 04:00",
+      "hours_count": 48,
+      "outdoor_thi_max": 77.91,
+      "outdoor_thi_mean": 70.89,
+      "indoor_thi_est_max": 78.93,
+      "indoor_thi_est_mean": 71.87,
+      "indoor_thi_est_overnight_min": 59.4,
+      "hours_thi_ge_68": 39,
+      "hours_thi_ge_72": 24,
+      "hours_thi_ge_79": 0,
+      "peak_band": "moderate",
+      "overnight_recovery_risk": true,
+      "lit_est_milk_loss_kg_per_cow_day": 1.5
+    },
+    "2023-08-02": {
+      "window_start": "2023-08-02 05:00",
+      "window_end": "2023-08-04 04:00",
+      "hours_count": 48,
+      "outdoor_thi_max": 79.14,
+      "outdoor_thi_mean": 72.05,
+      "indoor_thi_est_max": 81.48,
+      "indoor_thi_est_mean": 73.07,
+      "indoor_thi_est_overnight_min": 66.36,
+      "hours_thi_ge_68": 39,
+      "hours_thi_ge_72": 26,
+      "hours_thi_ge_79": 5,
+      "peak_band": "severe",
+      "overnight_recovery_risk": true,
+      "lit_est_milk_loss_kg_per_cow_day": 1.7
+    },
+    "2023-08-03": {
+      "window_start": "2023-08-03 05:00",
+      "window_end": "2023-08-05 04:00",
+      "hours_count": 48,
+      "outdoor_thi_max": 79.14,
+      "outdoor_thi_mean": 71.16,
+      "indoor_thi_est_max": 81.48,
+      "indoor_thi_est_mean": 72.21,
+      "indoor_thi_est_overnight_min": 63.7,
+      "hours_thi_ge_68": 35,
+      "hours_thi_ge_72": 24,
+      "hours_thi_ge_79": 5,
+      "peak_band": "severe",
+      "overnight_recovery_risk": true,
+      "lit_est_milk_loss_kg_per_cow_day": 1.59
+    },
+    "LIVE_48H": {
+      "window_start": "2026-11-14 00:00",
+      "window_end": "2026-11-15 23:00",
+      "hours_count": 48,
+      "outdoor_thi_max": 44.47,
+      "outdoor_thi_mean": 36.48,
+      "indoor_thi_est_max": 45.34,
+      "indoor_thi_est_mean": 37.56,
+      "indoor_thi_est_overnight_min": 32.51,
+      "hours_thi_ge_68": 0,
+      "hours_thi_ge_72": 0,
+      "hours_thi_ge_79": 0,
+      "peak_band": "thermoneutral",
+      "overnight_recovery_risk": false,
+      "lit_est_milk_loss_kg_per_cow_day": 0.0
+    }
+  },
+  "literature_benchmarks": {
+    "zimbelman_2009": {
+      "citation": "Zimbelman, R. B., Rhoads, R. P., Rhoads, M. L., Duff, G. C., Baumgard, L. H., & Collier, R. J. (2009). A re-evaluation of the impact of temperature humidity index (THI) and black globe humidity index (BGHI) on milk production in high producing dairy cows. J. Dairy Sci. 92(Suppl. 1):347.",
+      "thi_onset_threshold": 68.0,
+      "legacy_thi_threshold": 72.0,
+      "high_producer_cutoff_kg_day": 35.0,
+      "mean_milk_loss_kg_day_sustained_thi68": 2.2,
+      "marginal_milk_loss_kg_per_thi_unit_above_68": 0.21,
+      "note": "High-producing cows (>35 kg/d) experience physiological heat load and yield decline starting at THI >= 68 rather than legacy 72."
+    },
+    "st_pierre_2003": {
+      "citation": "St-Pierre, N. R., Cobanov, B., & Schnitkey, G. (2003). Economic losses from heat stress by US livestock industries. J. Dairy Sci., 86(Suppl. 1), E52-E77.",
+      "us_dairy_annual_loss_usd_millions": [
+        897,
+        1500
+      ],
+      "us_livestock_total_loss_usd_millions": [
+        1690,
+        2360
+      ],
+      "thi_severity_bands": {
+        "thermoneutral": {
+          "max_exclusive": 68.0
+        },
+        "mild": {
+          "min_inclusive": 68.0,
+          "max_exclusive": 72.0
+        },
+        "moderate": {
+          "min_inclusive": 72.0,
+          "max_exclusive": 79.0
+        },
+        "severe": {
+          "min_inclusive": 79.0
+        }
+      }
+    },
+    "cook_2004": {
+      "citation": "Cook, N. B., Bennett, T. B., & Nordlund, K. V. (2004). Effect of free stall surface on daily activity patterns in dairy cows with relevance to lameness prevalence. J. Dairy Sci., 87(9), 2912-2922.",
+      "healthy_lying_hours_per_day": [
+        10.0,
+        12.0
+      ],
+      "healthy_lying_min_per_day": [
+        600.0,
+        720.0
+      ],
+      "excess_stall_standing_hours_mattress_vs_sand": {
+        "non_lame": 0.73,
+        "slightly_lame": 2.32,
+        "moderately_lame": 4.31
+      },
+      "note": "Elevated standing time in free stalls (perching/stall-standing) paired with disrupted lying bouts is a primary behavioral indicator of hoof/stall discomfort."
+    }
+  },
+  "usda_economics": {
+    "sources": [
+      "USDA NASS Agricultural Prices: US All-Milk annual average $21.18/cwt (2025), $22.61/cwt (2024).",
+      "USDA AMS Federal Milk Order Class III (3.5% BF): Jul 2023 $13.77/cwt ($0.304/kg), 2024-2025 range $15.17-$23.34/cwt."
+    ],
+    "cwt_to_kg": 45.359237,
+    "all_milk_2025_usd_per_cwt": 21.18,
+    "all_milk_2025_usd_per_kg": 0.4669,
+    "all_milk_2024_usd_per_cwt": 22.61,
+    "all_milk_2024_usd_per_kg": 0.4985,
+    "class_iii_jul2023_usd_per_cwt": 13.77,
+    "class_iii_jul2023_usd_per_kg": 0.3036,
+    "default_milk_price_usd_per_kg": 0.4669,
+    "labor_and_routing_assumptions": {
+      "labor_cost_usd_per_hr": 22.0,
+      "labor_cost_usd_per_min": 0.367,
+      "parlor_check_min_per_cow": 1.5,
+      "pen_walk_min_per_cow": 4.0,
+      "milk_days_per_year_lactating": 305
+    }
+  },
+  "hardware_economics": {
+    "components": {
+      "parlor_milk_meter": {
+        "label": "Existing Parlor Milk Meter (Incremental $0)",
+        "barn_fixed_capex_usd": 0.0,
+        "per_cow_capex_usd": 0.0,
+        "useful_life_yr": 10.0,
+        "annual_saas_per_barn_usd": 0.0,
+        "annual_saas_per_cow_usd": 0.0,
+        "notes": "Assumes inline parlor milk weights already logged; greenfield meter retrofit ~$1,200/stall."
+      },
+      "barn_thi_logger": {
+        "label": "$50 Barn THI Logger",
+        "barn_fixed_capex_usd": 50.0,
+        "per_cow_capex_usd": 0.0,
+        "useful_life_yr": 5.0,
+        "annual_saas_per_barn_usd": 0.0,
+        "annual_saas_per_cow_usd": 0.0,
+        "notes": "One $50 logger per pen/100 cows (~$50 at 100 cows, $150 at 300, $500 at 1000)."
+      },
+      "ankle_tag": {
+        "label": "Ankle Activity / Lying Tag",
+        "barn_fixed_capex_usd": 2000.0,
+        "per_cow_capex_usd": 110.0,
+        "useful_life_yr": 5.0,
+        "annual_saas_per_barn_usd": 0.0,
+        "annual_saas_per_cow_usd": 8.0,
+        "notes": "Commercial leg pedometer/accelerometer (~$110/cow + barn reader, 5-yr life + $8/cow/yr SaaS)."
+      },
+      "neck_imu_uwb_collar": {
+        "label": "Neck IMU / UWB Location Collar",
+        "barn_fixed_capex_usd": 3500.0,
+        "per_cow_capex_usd": 155.0,
+        "useful_life_yr": 5.0,
+        "annual_saas_per_barn_usd": 0.0,
+        "annual_saas_per_cow_usd": 18.0,
+        "notes": "Activity/rumination/locating collar (~$155/cow + gateways, 5-yr life + $18/cow/yr SaaS)."
+      },
+      "cbt_bolus": {
+        "label": "Core Body Temp (CBT) Rumen Bolus",
+        "barn_fixed_capex_usd": 3000.0,
+        "per_cow_capex_usd": 135.0,
+        "useful_life_yr": 3.5,
+        "annual_saas_per_barn_usd": 0.0,
+        "annual_saas_per_cow_usd": 15.0,
+        "notes": "Internal temperature bolus (~$135/cow, ~3.5-yr battery/cow life + receiver + $15/cow/yr SaaS)."
+      },
+      "barn_camera_system": {
+        "label": "4-Camera Overhead Barn Vision System",
+        "barn_fixed_capex_usd": 10000.0,
+        "per_cow_capex_usd": 0.0,
+        "useful_life_yr": 5.0,
+        "annual_saas_per_barn_usd": 1200.0,
+        "annual_saas_per_cow_usd": 1.5,
+        "notes": "Per-pen fixed PoE camera + edge inference box (~$10k base + $5.5k/extra 150-cow pen), zero cow tags."
+      }
+    },
+    "kits": {
+      "milk_only": {
+        "components": [
+          "parlor_milk_meter"
+        ],
+        "by_herd_size": {
+          "100": {
+            "herd_size": 100,
+            "total_capex_usd": 0.0,
+            "capex_per_cow_usd": 0.0,
+            "annualized_total_usd": 0.0,
+            "annualized_per_cow_yr_usd": 0.0
+          },
+          "300": {
+            "herd_size": 300,
+            "total_capex_usd": 0.0,
+            "capex_per_cow_usd": 0.0,
+            "annualized_total_usd": 0.0,
+            "annualized_per_cow_yr_usd": 0.0
+          },
+          "1000": {
+            "herd_size": 1000,
+            "total_capex_usd": 0.0,
+            "capex_per_cow_usd": 0.0,
+            "annualized_total_usd": 0.0,
+            "annualized_per_cow_yr_usd": 0.0
+          }
+        }
+      },
+      "camera_only_0725": {
+        "components": [
+          "barn_camera_system"
+        ],
+        "by_herd_size": {
+          "100": {
+            "herd_size": 100,
+            "total_capex_usd": 10000.0,
+            "capex_per_cow_usd": 100.0,
+            "annualized_total_usd": 3350.0,
+            "annualized_per_cow_yr_usd": 33.5
+          },
+          "300": {
+            "herd_size": 300,
+            "total_capex_usd": 15500.0,
+            "capex_per_cow_usd": 51.67,
+            "annualized_total_usd": 5950.0,
+            "annualized_per_cow_yr_usd": 19.83
+          },
+          "1000": {
+            "herd_size": 1000,
+            "total_capex_usd": 43000.0,
+            "capex_per_cow_usd": 43.0,
+            "annualized_total_usd": 18500.0,
+            "annualized_per_cow_yr_usd": 18.5
+          }
+        }
+      },
+      "milk_thi": {
+        "components": [
+          "parlor_milk_meter",
+          "barn_thi_logger"
+        ],
+        "by_herd_size": {
+          "100": {
+            "herd_size": 100,
+            "total_capex_usd": 50.0,
+            "capex_per_cow_usd": 0.5,
+            "annualized_total_usd": 10.0,
+            "annualized_per_cow_yr_usd": 0.1
+          },
+          "300": {
+            "herd_size": 300,
+            "total_capex_usd": 150.0,
+            "capex_per_cow_usd": 0.5,
+            "annualized_total_usd": 30.0,
+            "annualized_per_cow_yr_usd": 0.1
+          },
+          "1000": {
+            "herd_size": 1000,
+            "total_capex_usd": 500.0,
+            "capex_per_cow_usd": 0.5,
+            "annualized_total_usd": 100.0,
+            "annualized_per_cow_yr_usd": 0.1
+          }
+        }
+      },
+      "milk_thi_ankle": {
+        "components": [
+          "parlor_milk_meter",
+          "barn_thi_logger",
+          "ankle_tag"
+        ],
+        "by_herd_size": {
+          "100": {
+            "herd_size": 100,
+            "total_capex_usd": 13050.0,
+            "capex_per_cow_usd": 130.5,
+            "annualized_total_usd": 3410.0,
+            "annualized_per_cow_yr_usd": 34.1
+          },
+          "300": {
+            "herd_size": 300,
+            "total_capex_usd": 35850.0,
+            "capex_per_cow_usd": 119.5,
+            "annualized_total_usd": 9570.0,
+            "annualized_per_cow_yr_usd": 31.9
+          },
+          "1000": {
+            "herd_size": 1000,
+            "total_capex_usd": 116700.0,
+            "capex_per_cow_usd": 116.7,
+            "annualized_total_usd": 31340.0,
+            "annualized_per_cow_yr_usd": 31.34
+          }
+        }
+      },
+      "milk_thi_ankle_uwb": {
+        "components": [
+          "parlor_milk_meter",
+          "barn_thi_logger",
+          "ankle_tag",
+          "neck_imu_uwb_collar"
+        ],
+        "by_herd_size": {
+          "100": {
+            "herd_size": 100,
+            "total_capex_usd": 32050.0,
+            "capex_per_cow_usd": 320.5,
+            "annualized_total_usd": 9010.0,
+            "annualized_per_cow_yr_usd": 90.1
+          },
+          "300": {
+            "herd_size": 300,
+            "total_capex_usd": 87075.0,
+            "capex_per_cow_usd": 290.25,
+            "annualized_total_usd": 25215.0,
+            "annualized_per_cow_yr_usd": 84.05
+          },
+          "1000": {
+            "herd_size": 1000,
+            "total_capex_usd": 282550.0,
+            "capex_per_cow_usd": 282.55,
+            "annualized_total_usd": 82510.0,
+            "annualized_per_cow_yr_usd": 82.51
+          }
+        }
+      },
+      "milk_thi_ankle_uwb_cbt": {
+        "components": [
+          "parlor_milk_meter",
+          "barn_thi_logger",
+          "ankle_tag",
+          "neck_imu_uwb_collar",
+          "cbt_bolus"
+        ],
+        "by_herd_size": {
+          "100": {
+            "herd_size": 100,
+            "total_capex_usd": 48550.0,
+            "capex_per_cow_usd": 485.5,
+            "annualized_total_usd": 15224.0,
+            "annualized_per_cow_yr_usd": 152.24
+          },
+          "300": {
+            "herd_size": 300,
+            "total_capex_usd": 131625.0,
+            "capex_per_cow_usd": 438.75,
+            "annualized_total_usd": 42444.0,
+            "annualized_per_cow_yr_usd": 141.48
+          },
+          "1000": {
+            "herd_size": 1000,
+            "total_capex_usd": 426850.0,
+            "capex_per_cow_usd": 426.85,
+            "annualized_total_usd": 138739.0,
+            "annualized_per_cow_yr_usd": 138.74
+          }
+        }
+      },
+      "full_rig": {
+        "components": [
+          "parlor_milk_meter",
+          "barn_thi_logger",
+          "ankle_tag",
+          "neck_imu_uwb_collar",
+          "cbt_bolus",
+          "barn_camera_system"
+        ],
+        "by_herd_size": {
+          "100": {
+            "herd_size": 100,
+            "total_capex_usd": 58550.0,
+            "capex_per_cow_usd": 585.5,
+            "annualized_total_usd": 18574.0,
+            "annualized_per_cow_yr_usd": 185.74
+          },
+          "300": {
+            "herd_size": 300,
+            "total_capex_usd": 147125.0,
+            "capex_per_cow_usd": 490.42,
+            "annualized_total_usd": 48394.0,
+            "annualized_per_cow_yr_usd": 161.31
+          },
+          "1000": {
+            "herd_size": 1000,
+            "total_capex_usd": 469850.0,
+            "capex_per_cow_usd": 469.85,
+            "annualized_total_usd": 157239.0,
+            "annualized_per_cow_yr_usd": 157.24
+          }
+        }
+      }
+    }
+  }
+}

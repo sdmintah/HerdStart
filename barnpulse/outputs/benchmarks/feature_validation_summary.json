@@ -1,0 +1,655 @@
+{
+  "outputs": {
+    "lifecycle_context": "data/processed/lifecycle_context.csv",
+    "post_study_outcomes": "data/processed/post_study_outcomes.csv",
+    "enriched_hourly": "data/processed/enriched_hourly.csv",
+    "enriched_daily": "data/processed/enriched_daily.csv",
+    "barn_positions": "data/processed/barn_positions.csv",
+    "barn_zone_summary": "data/processed/barn_zone_summary.csv",
+    "validation_summary": "data/processed/feature_validation_summary.json"
+  },
+  "shapes": {
+    "lifecycle_context": [
+      240,
+      16
+    ],
+    "post_study_outcomes": [
+      140,
+      8
+    ],
+    "enriched_hourly": [
+      5312,
+      40
+    ],
+    "enriched_daily": [
+      240,
+      60
+    ],
+    "barn_positions": [
+      64124,
+      13
+    ],
+    "barn_zone_summary": [
+      450,
+      17
+    ]
+  },
+  "columns": {
+    "lifecycle_context": [
+      "cow",
+      "date",
+      "dim",
+      "milk_dim",
+      "dim_matches_milk_flag",
+      "repro_status",
+      "dnb_flag",
+      "days_since_last_bred",
+      "dry_off_before_study_flag",
+      "lockup_event_today",
+      "lockup_flag_today",
+      "prior_lame_count",
+      "prior_sole_fracture_flag",
+      "prior_mastitis_count",
+      "prior_ketosis_flag",
+      "historical_notes_summary"
+    ],
+    "post_study_outcomes": [
+      "cow",
+      "event_date",
+      "days_after_study_end",
+      "event",
+      "specific_event",
+      "description",
+      "outcome_category",
+      "VALIDATION_ONLY_DO_NOT_USE_AS_FEATURE"
+    ],
+    "enriched_hourly": [
+      "time",
+      "date",
+      "hour",
+      "cow",
+      "has_wearables",
+      "air_temp_c",
+      "humidity_pct",
+      "thi",
+      "thi_nrc",
+      "thi_lag_5h",
+      "cbt_mean_c",
+      "cbt_p95_c",
+      "cbt_min_above_39_5",
+      "cbt_minutes",
+      "lying_min",
+      "lying_bouts",
+      "lying_minutes_obs",
+      "uwb_samples",
+      "move_m",
+      "trough_visits",
+      "feed_min",
+      "water_min",
+      "stalls_min",
+      "alley_min",
+      "outside_min",
+      "neck_activity",
+      "stall_standing_min",
+      "stall_lying_min",
+      "feed_headdown_min",
+      "feed_headup_idle_min",
+      "feed_posture_obs_min",
+      "nearest_neighbor_median_m",
+      "social_isolation_min",
+      "bunk_crowding_min",
+      "bunk_displacement_count",
+      "lying_bout_mean_dur_min",
+      "imu_rumination_min",
+      "imu_rumination_prob_sum",
+      "imu_mast_prominence",
+      "imu_valid_minutes"
+    ],
+    "enriched_daily": [
+      "cow",
+      "date",
+      "milk_kg",
+      "dim",
+      "cbt_mean_c",
+      "cbt_p95_c",
+      "cbt_min_above_39_5",
+      "cbt_minutes",
+      "lying_min",
+      "lying_bouts",
+      "lying_minutes_obs",
+      "uwb_samples",
+      "move_m",
+      "trough_visits",
+      "feed_min",
+      "water_min",
+      "stalls_min",
+      "alley_min",
+      "outside_min",
+      "neck_activity",
+      "neck_cov",
+      "thi_mean",
+      "thi_max",
+      "thi_min_ge_68",
+      "thi_min_ge_72",
+      "air_temp_max_c",
+      "cbt_cov",
+      "lying_cov",
+      "uwb_cov",
+      "thi_nrc_mean",
+      "thi_nrc_max",
+      "thi_lag_5h_mean",
+      "thi_lag_5h_max",
+      "night_thi_00_05_mean",
+      "stall_standing_min",
+      "stall_lying_min",
+      "stall_standing_pct",
+      "feed_headdown_min",
+      "feed_headup_idle_min",
+      "feed_posture_obs_min",
+      "feed_headdown_pct",
+      "nearest_neighbor_median_m",
+      "nearest_neighbor_p10_m",
+      "social_isolation_min",
+      "bunk_crowding_min",
+      "bunk_displacement_count",
+      "night_cbt_00_05_c",
+      "cow_cool_night_cbt_base_c",
+      "night_cbt_recovery_c",
+      "lying_bout_mean_dur_min",
+      "lying_bout_max_dur_min",
+      "lying_bout_count_true",
+      "imu_rumination_min",
+      "imu_rumination_prob_min",
+      "imu_rumination_bouts",
+      "imu_rumination_bout_mean_min",
+      "imu_rumination_night_frac",
+      "imu_rumination_afternoon_min",
+      "imu_rumination_cov",
+      "has_wearables"
+    ],
+    "barn_positions": [
+      "cow",
+      "date",
+      "regime",
+      "x_bin",
+      "y_bin",
+      "x_center_m",
+      "y_center_m",
+      "zone",
+      "samples",
+      "minutes",
+      "lying_minutes",
+      "standing_minutes",
+      "pct_of_cow_regime_time"
+    ],
+    "barn_zone_summary": [
+      "cow",
+      "date",
+      "regime",
+      "total_uwb_min",
+      "thi_mean_regime",
+      "feed_min",
+      "water_min",
+      "stalls_min",
+      "alley_min",
+      "outside_min",
+      "feed_pct",
+      "water_pct",
+      "stalls_pct",
+      "alley_pct",
+      "outside_pct",
+      "stall_standing_min",
+      "stall_lying_min"
+    ]
+  },
+  "cbt_c09_glitches_filtered": 7,
+  "thi_and_table_stats": {
+    "max_abs_diff_thi_vs_nrc": 0.24347496000000035,
+    "hourly_rows": 5312,
+    "hourly_cols": 40,
+    "daily_rows": 240,
+    "daily_cols": 60,
+    "study_hours_count": 332
+  },
+  "lifecycle_audit": {
+    "lifecycle_rows": 240,
+    "post_study_outcome_rows": 140,
+    "dim_mismatches_on_day1": [
+      {
+        "cow": "C09",
+        "date": "2023-07-21",
+        "freshen_dim": 727,
+        "last_freshen_date": "2021-07-24",
+        "milk_csv_dim": 182,
+        "last_dry_off_date": "2022-07-04"
+      }
+    ],
+    "lockup_events_in_study": [
+      {
+        "cow": "C03",
+        "date": "2023-07-31",
+        "lockup_event_today": "Preg Check: Preg Check (Preg - M - 116 DAYS)"
+      },
+      {
+        "cow": "C05",
+        "date": "2023-07-24",
+        "lockup_event_today": "Preg Check: Preg Check (Preg - F - HEIFER)"
+      },
+      {
+        "cow": "C06",
+        "date": "2023-07-24",
+        "lockup_event_today": "Preg Check: Preg Check (Preg - U - 46 DAYS)"
+      },
+      {
+        "cow": "C07",
+        "date": "2023-07-24",
+        "lockup_event_today": "Preg Check: Preg Check (Preg - F - HEIFER)"
+      },
+      {
+        "cow": "C10",
+        "date": "2023-07-31",
+        "lockup_event_today": "Preg Check: Preg Check (Preg - U - 46 DAYS)"
+      },
+      {
+        "cow": "C14",
+        "date": "2023-07-24",
+        "lockup_event_today": "Preg Check: Preg Check (Preg - M - 117 DAYS)"
+      },
+      {
+        "cow": "C15",
+        "date": "2023-07-24",
+        "lockup_event_today": "Other: rechk - RESTART"
+      },
+      {
+        "cow": "C15",
+        "date": "2023-07-31",
+        "lockup_event_today": "Other: ok - LUT"
+      },
+      {
+        "cow": "C15",
+        "date": "2023-08-03",
+        "lockup_event_today": "Bred: Bred (829AN1868  - 829AN1868 / breeding protocol - GnRH/Ovsynch56 by Tech 10)"
+      },
+      {
+        "cow": "C16",
+        "date": "2023-07-24",
+        "lockup_event_today": "Preg Check: Preg Check (Open -  - DNB / 32 days bred, 7 times bred); DNB: DNB (Not reported)"
+      }
+    ]
+  },
+  "jul25_validation": {
+    "stall_standing_jul25": {
+      "within_stall_zone_vs_behavior2_standing": {
+        "n": 29921,
+        "pos_count": 5759,
+        "neg_count": 24162,
+        "accuracy": 0.9910430801109589,
+        "precision": 0.9654178674351584,
+        "recall": 0.9888869595415871,
+        "f1": 0.9770114942528736,
+        "roc_auc": null
+      },
+      "within_stall_zone_vs_nonlying_not7": {
+        "n": 29921,
+        "pos_count": 5861,
+        "neg_count": 24060,
+        "accuracy": 0.9943852143979145,
+        "precision": 0.9825394134599085,
+        "recall": 0.9889097423647841,
+        "f1": 0.9857142857142858,
+        "roc_auc": null
+      },
+      "all_visible_samples_vs_behavior2_standing": {
+        "n": 47192,
+        "pos_count": 12640,
+        "neg_count": 34552,
+        "accuracy": 0.8485124597389389,
+        "precision": 0.9654178674351584,
+        "recall": 0.45055379746835444,
+        "f1": 0.6143804951723394,
+        "roc_auc": null
+      }
+    },
+    "feed_headdown_jul25": {
+      "n_feed_samples_3v4": 8577,
+      "pos_headdown4_rate": 0.6161828145039058,
+      "loco_10fold": {
+        "dp_causal_only": {
+          "n": 8577,
+          "pos_count": 5285,
+          "neg_count": 3292,
+          "accuracy": 0.7901364113326338,
+          "precision": 0.7959911669780874,
+          "recall": 0.8866603595080417,
+          "f1": 0.8388829215896885,
+          "roc_auc": 0.8190818083689021
+        },
+        "pitch_only": {
+          "n": 8577,
+          "pos_count": 5285,
+          "neg_count": 3292,
+          "accuracy": 0.819867086393844,
+          "precision": 0.8271518544436669,
+          "recall": 0.8946073793755913,
+          "f1": 0.85955822197982,
+          "roc_auc": 0.8776659911186316
+        },
+        "dp_causal_plus_pitch": {
+          "n": 8577,
+          "pos_count": 5285,
+          "neg_count": 3292,
+          "accuracy": 0.8270957211146088,
+          "precision": 0.836937256292095,
+          "recall": 0.8934720908230842,
+          "f1": 0.8642811384643544,
+          "roc_auc": 0.8796986128466014
+        }
+      },
+      "cow_half_cv": {
+        "dp_causal_only": {
+          "n": 8577,
+          "pos_count": 5285,
+          "neg_count": 3292,
+          "accuracy": 0.7971318642882127,
+          "precision": 0.8024227947449241,
+          "recall": 0.8898770104068118,
+          "f1": 0.8438901848196663,
+          "roc_auc": 0.8190161694702102
+        },
+        "pitch_only": {
+          "n": 8577,
+          "pos_count": 5285,
+          "neg_count": 3292,
+          "accuracy": 0.8218491313979247,
+          "precision": 0.8324190408777208,
+          "recall": 0.8900662251655629,
+          "f1": 0.8602779809802488,
+          "roc_auc": 0.8794213718414873
+        },
+        "dp_causal_plus_pitch": {
+          "n": 8577,
+          "pos_count": 5285,
+          "neg_count": 3292,
+          "accuracy": 0.8305934475923983,
+          "precision": 0.8421428571428572,
+          "recall": 0.8923368022705771,
+          "f1": 0.8665135507579238,
+          "roc_auc": 0.883197361569172
+        }
+      }
+    },
+    "learned_feed_posture_weights": {
+      "joint": {
+        "cols": [
+          "dp_causal",
+          "pitch"
+        ],
+        "coef_standardized": [
+          0.5495691518528404,
+          -1.511454742326563
+        ],
+        "intercept": 0.619136737755379
+      },
+      "pressure_only": {
+        "cols": [
+          "dp_causal"
+        ],
+        "coef_standardized": [
+          1.5151728651258403
+        ],
+        "intercept": 0.6538796355794337
+      },
+      "pitch_only": {
+        "cols": [
+          "pitch"
+        ],
+        "coef_standardized": [
+          -1.8573749011239173
+        ],
+        "intercept": 0.5796571573110357
+      }
+    }
+  },
+  "social_proximity_audit": {
+    "total_sync_ticks_15s": 75774,
+    "bunk_displacements_30s_to_105s_by_cow": {
+      "C01": 28,
+      "C02": 14,
+      "C03": 31,
+      "C04": 36,
+      "C05": 24,
+      "C06": 40,
+      "C07": 23,
+      "C08": 52,
+      "C09": 50,
+      "C10": 33
+    },
+    "bunk_displacements_15s_to_105s_by_cow": {
+      "C01": 52,
+      "C02": 25,
+      "C03": 47,
+      "C04": 56,
+      "C05": 37,
+      "C06": 72,
+      "C07": 43,
+      "C08": 88,
+      "C09": 81,
+      "C10": 50
+    }
+  },
+  "imu_rumination_audit": {
+    "teacher_validation_json": {
+      "nyquist_note": "10.0 Hz neck IMU (Nyquist 5.0 Hz) resolves fundamental chew f1 [0.85-1.50 Hz] + bilateral jaw harmonic f2 [1.75-2.75 Hz]; cameras at 15s (0.067 Hz) cannot count chews directly and require teacher-student distillation.",
+      "full_day_count": 130,
+      "daily_rumination_min_stats": {
+        "mean": 347.4,
+        "median": 353.0,
+        "p25": 298.5,
+        "p75": 397.5,
+        "healthy_dairy_literature_ref_min": [
+          380,
+          560
+        ]
+      },
+      "nocturnal_share_median_pct": 44.4,
+      "jul25_behavior_specificity": {
+        "detected_rumination_share_by_gt_behavior_pct": {
+          "lying": 62.57,
+          "standing": 37.23,
+          "walking": 0.16,
+          "drinking": 0.03
+        },
+        "lying_plus_standing_share_pct": 99.8,
+        "false_positive_rate_during_walk_feeddn_drink_pct": 0.36
+      },
+      "post_prandial_physiology_check": {
+        "rumination_rate_15_90m_after_feeding_pct": 36.5,
+        "rumination_rate_gt_180m_after_feeding_pct": 41.7
+      },
+      "heat_wave_suppression_check": {
+        "afternoon_rumination_cool_days_min": 90.0,
+        "afternoon_rumination_peak_heat_days_min": 84.4
+      }
+    },
+    "hourly_matched_rows": 3303,
+    "daily_wearable_rows_nonnull": 150,
+    "full_day_count_cov_ge_085": 130,
+    "full_day_daily_min_range": [
+      151.0,
+      523.0
+    ],
+    "full_day_mean_min": 347.4,
+    "full_day_median_min": 353.0,
+    "heat_wave_afternoon_audit": {
+      "cool_days_thi_lt_74_n": 20,
+      "cool_days_afternoon_mean_min": 90.0,
+      "moderate_days_thi_74_78_n": 60,
+      "moderate_days_afternoon_mean_min": 81.3,
+      "peak_heat_days_thi_ge_78_n": 50,
+      "peak_heat_days_afternoon_mean_min": 84.4
+    },
+    "c01_late_july_early_aug_rumination_trajectory": [
+      {
+        "date": "2023-07-26",
+        "milk_kg": 30.844,
+        "cbt_mean_c": 38.549,
+        "thi_max": 79.17,
+        "imu_rumination_min": 223.0,
+        "imu_rumination_afternoon_min": 32.0,
+        "imu_rumination_bouts": 51.0,
+        "imu_rumination_night_frac": 0.543,
+        "imu_rumination_cov": 1.0
+      },
+      {
+        "date": "2023-07-27",
+        "milk_kg": 34.019,
+        "cbt_mean_c": 38.681,
+        "thi_max": 83.12,
+        "imu_rumination_min": 341.0,
+        "imu_rumination_afternoon_min": 58.0,
+        "imu_rumination_bouts": 47.0,
+        "imu_rumination_night_frac": 0.666,
+        "imu_rumination_cov": 1.0
+      },
+      {
+        "date": "2023-07-28",
+        "milk_kg": 32.205,
+        "cbt_mean_c": 38.489,
+        "thi_max": 82.18,
+        "imu_rumination_min": 310.0,
+        "imu_rumination_afternoon_min": 118.0,
+        "imu_rumination_bouts": 53.0,
+        "imu_rumination_night_frac": 0.513,
+        "imu_rumination_cov": 1.0
+      },
+      {
+        "date": "2023-07-29",
+        "milk_kg": 34.473,
+        "cbt_mean_c": 38.434,
+        "thi_max": 76.4,
+        "imu_rumination_min": 300.0,
+        "imu_rumination_afternoon_min": 89.0,
+        "imu_rumination_bouts": 51.0,
+        "imu_rumination_night_frac": 0.367,
+        "imu_rumination_cov": 1.0
+      },
+      {
+        "date": "2023-07-30",
+        "milk_kg": 34.019,
+        "cbt_mean_c": 38.444,
+        "thi_max": 72.63,
+        "imu_rumination_min": 381.0,
+        "imu_rumination_afternoon_min": 90.0,
+        "imu_rumination_bouts": 54.0,
+        "imu_rumination_night_frac": 0.367,
+        "imu_rumination_cov": 1.0
+      },
+      {
+        "date": "2023-07-31",
+        "milk_kg": 30.844,
+        "cbt_mean_c": 38.345,
+        "thi_max": 73.02,
+        "imu_rumination_min": 312.0,
+        "imu_rumination_afternoon_min": 103.0,
+        "imu_rumination_bouts": 44.0,
+        "imu_rumination_night_frac": 0.433,
+        "imu_rumination_cov": 1.0
+      },
+      {
+        "date": "2023-08-01",
+        "milk_kg": 32.205,
+        "cbt_mean_c": 38.493,
+        "thi_max": 77.6,
+        "imu_rumination_min": 281.0,
+        "imu_rumination_afternoon_min": 75.0,
+        "imu_rumination_bouts": 59.0,
+        "imu_rumination_night_frac": 0.391,
+        "imu_rumination_cov": 1.0
+      },
+      {
+        "date": "2023-08-02",
+        "milk_kg": 31.751,
+        "cbt_mean_c": 38.422,
+        "thi_max": 77.57,
+        "imu_rumination_min": 185.0,
+        "imu_rumination_afternoon_min": 27.0,
+        "imu_rumination_bouts": 46.0,
+        "imu_rumination_night_frac": 0.454,
+        "imu_rumination_cov": 1.0
+      },
+      {
+        "date": "2023-08-03",
+        "milk_kg": 31.298,
+        "cbt_mean_c": 38.45,
+        "thi_max": 80.19,
+        "imu_rumination_min": 304.0,
+        "imu_rumination_afternoon_min": 92.0,
+        "imu_rumination_bouts": 51.0,
+        "imu_rumination_night_frac": 0.316,
+        "imu_rumination_cov": 1.0
+      }
+    ],
+    "lowest_full_days": [
+      {
+        "cow": "C08",
+        "date": "2023-08-03",
+        "imu_rumination_min": 151.0,
+        "imu_rumination_afternoon_min": 53.0,
+        "thi_max": 80.19,
+        "milk_kg": 48.081,
+        "cbt_mean_c": 38.661,
+        "stall_standing_min": 208.25
+      },
+      {
+        "cow": "C01",
+        "date": "2023-08-02",
+        "imu_rumination_min": 185.0,
+        "imu_rumination_afternoon_min": 27.0,
+        "thi_max": 77.57,
+        "milk_kg": 31.751,
+        "cbt_mean_c": 38.422,
+        "stall_standing_min": 109.0
+      },
+      {
+        "cow": "C03",
+        "date": "2023-07-26",
+        "imu_rumination_min": 187.0,
+        "imu_rumination_afternoon_min": 46.0,
+        "thi_max": 79.17,
+        "milk_kg": 48.988,
+        "cbt_mean_c": 38.451,
+        "stall_standing_min": 99.25
+      },
+      {
+        "cow": "C03",
+        "date": "2023-07-22",
+        "imu_rumination_min": 192.0,
+        "imu_rumination_afternoon_min": 35.0,
+        "thi_max": 75.88,
+        "milk_kg": 42.456,
+        "cbt_mean_c": 38.437,
+        "stall_standing_min": 60.0
+      },
+      {
+        "cow": "C08",
+        "date": "2023-08-01",
+        "imu_rumination_min": 214.0,
+        "imu_rumination_afternoon_min": 13.0,
+        "thi_max": 77.6,
+        "milk_kg": 44.316,
+        "cbt_mean_c": 38.454,
+        "stall_standing_min": 349.0
+      }
+    ],
+    "jul25_modal_leakage_audit": {
+      "uwb_feed_or_water_quiescence_violations": 0,
+      "gt_modal_active_feeding_minutes_total": 2234,
+      "gt_modal_active_feeding_flagged_rum": 0,
+      "gt_modal_active_feeding_leakage_pct": 0.0,
+      "gt_modal_walking_minutes_total": 82,
+      "gt_modal_walking_flagged_rum": 3,
+      "gt_modal_walking_share_of_all_rum_pct": 0.078,
+      "gt_modal_lying_or_standing_share_of_visible_rum_pct": 99.87
+    }
+  }
+}
