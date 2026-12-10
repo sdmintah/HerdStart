@@ -102,8 +102,6 @@ The analysis pipeline does three things:
 3. Turn that into a short daily list of cows worth a look, with a plain reason for each, and test
    whether the list is any better than simple baselines.
 
-The step-by-step scripts and the app are described in [docs/PIPELINE.md](docs/PIPELINE.md).
-
 ## What we found
 
 The short version (16 cows, 14 days, so a pilot, not a field trial). The plots and sources are in
@@ -164,7 +162,7 @@ scripts/lib/    shared watchlist and data-loading code used by steps 21-22
 barnpulse/      camera-first welfare model (BarnPulse v2), with its own README and requirements
 results/        outputs and figures, each named after the step that made it (NN_*)
 demo/           phone mockups and the demo film (open in a browser)
-docs/           step-by-step pipeline and app (PIPELINE.md), full results (RESULTS.md), product notes
+docs/           full results (RESULTS.md) and product notes
 ```
 
 Large intermediate tables (`.parquet`), camera frames, trained models and logs are not included.
