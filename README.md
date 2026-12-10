@@ -4,7 +4,7 @@
 
 > 🥈 **2nd place, Livestock & Animal Systems track**, CDA Precision & Digital Agriculture Hackathon 2026
 
-[![HerdStart on a phone and a tablet](docs/img/mockup.png)](demo/phone_mockup.html)
+[![HerdStart on a phone and a tablet](docs/img/mockup.png)](https://sdmintah.github.io/HerdStart/demo/phone_mockup.html)
 
 *The HerdStart app on a phone and a tablet, using real MmCows values for 27 July 2023.*
 
@@ -14,25 +14,16 @@ data from wearables, barn cameras and milk meters on 16 cows and turns it into a
 of which cows need a look and why, plus a herd-level warning when heat is about to cost milk.
 It's delivered as a phone app for the farmer.
 
-## My role
+**[▶ Live demo](https://sdmintah.github.io/HerdStart/)**: the demo film and the interactive phone app,
+in the browser.
 
-This was a four-person team project. I built:
+## Tools we used
 
-- **The analysis pipeline** (`scripts/`, steps 00–28): ingesting about 14 days of multi-sensor data
-  (neck motion and location, ankle lying sensor, rumen body temperature, barn climate, milk,
-  overhead video), building per-minute and per-cow-day tables, the behaviour classifier, the heat
-  models, the evaluations and the camera-vs-wearable comparison. The steps run as SLURM job arrays,
-  with GPU jobs for the vision steps.
-- **The HerdStart app** (`scripts/16_app.py`): a phone-first Streamlit app with the morning cow
-  list, cow cards, heat and milk-money views, a breeding plan and an AI chat assistant. It has a
-  desktop layout and a headless test that opens every screen.
-
-The watchlist model (`scripts/lib/`) and the camera-first welfare model (`barnpulse/`) were built
-together by the team, and I wired the watchlist into the pipeline.
-
-**Tools:** Python (pandas, NumPy, scikit-learn, SciPy, statsmodels), PyTorch, YOLOv8
-(ultralytics), ViTPose (transformers), Streamlit, Plotly, the Anthropic API, and SLURM on an HPC
-cluster.
+- **Data and statistics:** Python, pandas, NumPy, SciPy, statsmodels (mixed models)
+- **Machine learning:** scikit-learn (classifiers, ridge and elastic-net models, gradient boosting)
+- **Computer vision:** PyTorch, YOLOv8 (ultralytics), ViTPose (Hugging Face transformers), OpenCV
+- **App and charts:** Streamlit, Plotly, Matplotlib, and the Anthropic API for the chat assistant
+- **Compute:** SLURM job arrays and GPU jobs on an HPC cluster, with conda environments
 
 ## Key results
 
@@ -86,7 +77,7 @@ scripts/        numbered analysis steps, launchers, and the app
 scripts/lib/    shared watchlist and data-loading code used by steps 21-22
 barnpulse/      camera-first welfare model (BarnPulse v2), with its own README and requirements
 results/        outputs and figures, each named after the step that made it (NN_*)
-demo/           phone mockups and the demo film (open in a browser)
+demo/           phone mockups and the demo film (live at sdmintah.github.io/HerdStart)
 docs/           full results with plots (RESULTS.md) and product notes
 ```
 
@@ -94,7 +85,6 @@ Large intermediate tables (`.parquet`), camera frames, trained models and logs a
 
 ## Team and credits
 
-- Team: Mauro Martinez, John Enriquez, Emine Senkardesler and Samuel Mintah
-  ([sdmintah](https://github.com/sdmintah)).
+- Team: Mauro Martinez, John Enriquez, Emine Senkardesler and Samuel Mintah.
 - MmCows dataset: Vu et al., NeurIPS 2024 Datasets and Benchmarks Track,
   <https://huggingface.co/datasets/neis-lab/mmcows> (CC BY-NC-SA 4.0). The data isn't included here.

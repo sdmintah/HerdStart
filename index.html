@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HerdStart: precision care for the herd</title>
+<style>
+  :root { --ink:#1d2a1f; --muted:#5b6b5e; --line:#dfe6dc; --accent:#2f7d4a; --bg:#f7f9f5; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; color:var(--ink); background:var(--bg); line-height:1.5; }
+  main { max-width:880px; margin:0 auto; padding:48px 20px 64px; }
+  h1 { font-size:2.2rem; margin:0 0 4px; }
+  .tag { color:var(--muted); font-style:italic; margin:0 0 16px; }
+  .award { display:inline-block; background:#fff4d6; border:1px solid #f0d58a; border-radius:999px; padding:4px 14px; font-weight:600; font-size:.95rem; }
+  img.hero { width:100%; border-radius:12px; border:1px solid var(--line); margin:28px 0 8px; background:#fff; }
+  .cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-top:28px; }
+  a.card { display:block; padding:18px; background:#fff; border:1px solid var(--line); border-radius:12px; color:inherit; text-decoration:none; }
+  a.card:hover { border-color:var(--accent); }
+  a.card strong { display:block; color:var(--accent); margin-bottom:4px; }
+  a.card span { color:var(--muted); font-size:.93rem; }
+  footer { margin-top:40px; color:var(--muted); font-size:.9rem; }
+  footer a { color:var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <h1>HerdStart</h1>
+  <p class="tag">HerdStart gives you a head start: precision care for the herd.</p>
+  <span class="award">🥈 2nd place, Livestock &amp; Animal Systems track, CDA Precision &amp; Digital Agriculture Hackathon 2026</span>
+
+  <img class="hero" src="docs/img/mockup.png" alt="The HerdStart app on a phone and a tablet">
+
+  <p>A dairy-herd monitoring app that turns wearable, camera and milk data on 16 cows into a short
+  morning list of which cows need a look and why, plus a warning when heat is about to cost milk.
+  The demos use real values from the MmCows dataset.</p>
+
+  <div class="cards">
+    <a class="card" href="demo/demo_film.html"><strong>▶ Demo film</strong><span>The 2-minute walkthrough of the app.</span></a>
+    <a class="card" href="demo/phone_mockup.html"><strong>📱 Phone app</strong><span>Interactive phone and tablet mockup, 27 July 2023.</span></a>
+    <a class="card" href="demo/phone_mockup_light.html"><strong>☀ Light version</strong><span>The phone app in a light theme.</span></a>
+  </div>
+
+  <footer>
+    Code, results and how to run it: <a href="https://github.com/sdmintah/HerdStart">github.com/sdmintah/HerdStart</a><br>
+    Team: Mauro Martinez, John Enriquez, Emine Senkardesler, Samuel Mintah.
+    Data: MmCows (Vu et al., NeurIPS 2024, CC BY-NC-SA 4.0).
+  </footer>
+</main>
+</body>
+</html>
