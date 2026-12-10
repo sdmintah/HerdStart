@@ -39,4 +39,4 @@ in the outputs column turned out not to beat "same as yesterday" (see [RESULTS.m
 
 There is also a desktop layout (`16_app_web.py`) and a headless test that opens every screen
 (`16_test_app.py`). The `demo/` folder has self-contained HTML pages, including phone mockups and
-the 2-minute demo film. [story_output.md](story_output.md) explains the product idea.
+a self-playing tour of the app. [story_output.md](story_output.md) explains the product idea.

@@ -14,8 +14,8 @@ data from wearables, barn cameras and milk meters on 16 cows and turns it into a
 of which cows need a look and why, plus a herd-level warning when heat is about to cost milk.
 It's delivered as a phone app for the farmer.
 
-**[▶ Live demo](https://sdmintah.github.io/HerdStart/)**: the demo film and the interactive phone app,
-in the browser.
+**[▶ Live demo](https://sdmintah.github.io/HerdStart/)**: a self-playing tour of the app (phone, tablet or both),
+and the app to try yourself, in the browser.
 
 ## Tools we used
 
@@ -77,7 +77,7 @@ scripts/        numbered analysis steps, launchers, and the app
 scripts/lib/    shared watchlist and data-loading code used by steps 21-22
 barnpulse/      camera-first welfare model (BarnPulse v2), with its own README and requirements
 results/        outputs and figures, each named after the step that made it (NN_*)
-demo/           phone mockups and the demo film (live at sdmintah.github.io/HerdStart)
+demo/           the app mockups and a self-playing tour (live at sdmintah.github.io/HerdStart)
 docs/           full results with plots (RESULTS.md) and product notes
 ```
 
