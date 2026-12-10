@@ -1,0 +1,6 @@
+behavior,camera,wearables,collar only
+drinking,0.295,0.701,0.214
+feeding,0.917,0.976,0.812
+lying,0.946,0.994,0.871
+standing,0.88,0.938,0.592
+walking,0.036,0.265,0.07

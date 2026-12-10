@@ -1,0 +1,6 @@
+item,value
+"hourly corr(barn THI, outdoor THI)",0.989
+mean barn - outdoor THI (hourly),0.799
+barn h>=72 per +1 outdoor max THI,1.141
+outdoor max THI giving >= 12 h barn THI>=72,79.716
+leave-one-day-out MAE (hours),2.152

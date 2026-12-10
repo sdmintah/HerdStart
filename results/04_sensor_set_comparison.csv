@@ -1,0 +1,9 @@
+model,n_features,macro_f1_mean,macro_f1_sd,accuracy_mean,accuracy_sd
+baseline: majority class,0,0.134,0.02,0.511,0.109
+baseline: ankle rule,0,0.34,0.015,0.783,0.029
+ankle_only,1,0.22,0.033,0.541,0.115
+neck_imu_only,12,0.506,0.073,0.768,0.072
+uwb_only,4,0.736,0.044,0.927,0.022
+imu+ankle,13,0.575,0.052,0.879,0.038
+imu+uwb,16,0.766,0.047,0.954,0.009
+all (imu+uwb+ankle),17,0.779,0.047,0.964,0.01

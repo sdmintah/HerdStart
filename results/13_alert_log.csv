@@ -1,0 +1,59 @@
+time,date,hour,cow,code,reason,action,kg_at_risk
+07-22 13:00,2023-07-22,13,C07,WATER,No drinking seen in the last 6 h,Check her trough / access to water,0.07
+07-23 10:00,2023-07-23,10,C03,WATER,No drinking seen in the last 6 h,Check her trough / access to water,0.05
+07-24 13:00,2023-07-24,13,C07,WATER,No drinking seen in the last 6 h,Check her trough / access to water,0.27
+07-25 08:00,2023-07-25,8,BARN,BARN,Barn THI 74 - heat until ~24:00,Start fans + soakers now; check all water troughs,10.14
+07-25 10:00,2023-07-25,10,C06,REST,Lay down 16 min in last 4 h (normal 78),Check stalls are cool & free; look for lameness or bullying,0.55
+07-25 11:00,2023-07-25,11,C05,REST,Lay down 47 min in last 4 h (normal 105),Check stalls are cool & free; look for lameness or bullying,0.46
+07-25 16:00,2023-07-25,16,C08,REST,Lay down 41 min in last 4 h (normal 84),Check stalls are cool & free; look for lameness or bullying,0.57
+07-25 17:00,2023-07-25,17,C06,REST,Lay down 4 min in last 4 h (normal 64),Check stalls are cool & free; look for lameness or bullying,0.55
+07-25 18:00,2023-07-25,18,C05,REST,Lay down 60 min in last 4 h (normal 120),Check stalls are cool & free; look for lameness or bullying,0.46
+07-26 00:00,2023-07-26,0,BARN,BARN,Barn THI 72 - heat until ~23:00,Start fans + soakers now; check all water troughs,8.68
+07-26 11:00,2023-07-26,11,C02,REST,Lay down 34 min in last 4 h (normal 95),Check stalls are cool & free; look for lameness or bullying,0.47
+07-26 15:00,2023-07-26,15,C07,REST,Lay down 62 min in last 4 h (normal 132),Check stalls are cool & free; look for lameness or bullying,0.49
+07-26 16:00,2023-07-26,16,C04,REST,Lay down 28 min in last 4 h (normal 77),Check stalls are cool & free; look for lameness or bullying,0.68
+07-26 16:00,2023-07-26,16,C03,REST,Lay down 43 min in last 4 h (normal 99),Check stalls are cool & free; look for lameness or bullying,0.48
+07-26 16:00,2023-07-26,16,C05,REST,Lay down 41 min in last 4 h (normal 85),Check stalls are cool & free; look for lameness or bullying,0.39
+07-26 17:00,2023-07-26,17,C08,REST,Lay down 20 min in last 4 h (normal 109),Check stalls are cool & free; look for lameness or bullying,0.49
+07-26 17:00,2023-07-26,17,C09,REST,Lay down 16 min in last 4 h (normal 112),Check stalls are cool & free; look for lameness or bullying,0.49
+07-26 18:00,2023-07-26,18,C02,REST,Lay down 40 min in last 4 h (normal 91),Check stalls are cool & free; look for lameness or bullying,0.47
+07-27 07:00,2023-07-27,7,BARN,BARN,Barn THI 73 - heat until ~24:00,Start fans + soakers now; check all water troughs,13.9
+07-27 10:00,2023-07-27,10,C06,REST,Lay down 34 min in last 4 h (normal 88),Check stalls are cool & free; look for lameness or bullying,0.76
+07-27 11:00,2023-07-27,11,C08,REST,Lay down 65 min in last 4 h (normal 154),Check stalls are cool & free; look for lameness or bullying,0.78
+07-27 11:00,2023-07-27,11,C04,REST,Lay down 46 min in last 4 h (normal 153),Check stalls are cool & free; look for lameness or bullying,1.08
+07-27 11:00,2023-07-27,11,C10,REST,Lay down 61 min in last 4 h (normal 148),Check stalls are cool & free; look for lameness or bullying,0.78
+07-27 12:00,2023-07-27,12,C02,REST,Lay down 43 min in last 4 h (normal 101),Check stalls are cool & free; look for lameness or bullying,0.75
+07-27 12:00,2023-07-27,12,C09,REST,Lay down 31 min in last 4 h (normal 96),Check stalls are cool & free; look for lameness or bullying,0.78
+07-27 18:00,2023-07-27,18,C10,REST,Lay down 50 min in last 4 h (normal 114),Check stalls are cool & free; look for lameness or bullying,0.78
+07-27 19:00,2023-07-27,19,C02,REST,Lay down 47 min in last 4 h (normal 100),Check stalls are cool & free; look for lameness or bullying,0.75
+07-27 22:00,2023-07-27,22,C01,HOT,Body temp 39.2 °C (+0.7 vs her normal),Move her to the coolest stalls / soak; check she can reach water,1.21
+07-27 22:00,2023-07-27,22,C04,HOT,Body temp 39.2 °C (+0.8 vs her normal),Move her to the coolest stalls / soak; check she can reach water,1.08
+07-28 08:00,2023-07-28,8,BARN,BARN,Barn THI 72 - heat until ~22:00,Start fans + soakers now; check all water troughs,9.95
+07-28 11:00,2023-07-28,11,C04,REST,Lay down 51 min in last 4 h (normal 135),Check stalls are cool & free; look for lameness or bullying,0.77
+07-28 16:00,2023-07-28,16,C05,REST,Lay down 37 min in last 4 h (normal 75),Check stalls are cool & free; look for lameness or bullying,0.45
+07-28 19:00,2023-07-28,19,C09,REST,Lay down 61 min in last 4 h (normal 139),Check stalls are cool & free; look for lameness or bullying,0.56
+07-30 15:00,2023-07-30,15,C02,REST,Lay down 7 min in last 4 h (normal 67),Check stalls are cool & free; look for lameness or bullying,0.0
+07-30 18:00,2023-07-30,18,C06,REST,Lay down 29 min in last 4 h (normal 81),Check stalls are cool & free; look for lameness or bullying,0.0
+07-31 11:00,2023-07-31,11,C06,REST,Lay down 34 min in last 4 h (normal 72),Check stalls are cool & free; look for lameness or bullying,0.0
+07-31 11:00,2023-07-31,11,C07,WATER,No drinking seen in the last 6 h,Check her trough / access to water,0.0
+08-01 10:00,2023-08-01,10,C06,REST,Lay down 20 min in last 4 h (normal 93),Check stalls are cool & free; look for lameness or bullying,0.22
+08-01 12:00,2023-08-01,12,C10,REST,Lay down 68 min in last 4 h (normal 156),Check stalls are cool & free; look for lameness or bullying,0.23
+08-01 14:00,2023-08-01,14,C02,REST,Lay down 24 min in last 4 h (normal 78),Check stalls are cool & free; look for lameness or bullying,0.22
+08-02 09:00,2023-08-02,9,BARN,BARN,Barn THI 72 - heat until ~23:00,Start fans + soakers now; check all water troughs,7.27
+08-02 10:00,2023-08-02,10,C08,REST,Lay down 59 min in last 4 h (normal 160),Check stalls are cool & free; look for lameness or bullying,0.41
+08-02 10:00,2023-08-02,10,C06,REST,Lay down 0 min in last 4 h (normal 86),Check stalls are cool & free; look for lameness or bullying,0.4
+08-02 10:00,2023-08-02,10,C02,REST,Lay down 8 min in last 4 h (normal 90),Check stalls are cool & free; look for lameness or bullying,0.39
+08-02 12:00,2023-08-02,12,C10,REST,Lay down 62 min in last 4 h (normal 148),Check stalls are cool & free; look for lameness or bullying,0.41
+08-02 13:00,2023-08-02,13,C01,REST,Lay down 49 min in last 4 h (normal 149),Check stalls are cool & free; look for lameness or bullying,0.63
+08-02 14:00,2023-08-02,14,C03,REST,Lay down 42 min in last 4 h (normal 147),Check stalls are cool & free; look for lameness or bullying,0.4
+08-02 16:00,2023-08-02,16,C08,REST,Lay down 12 min in last 4 h (normal 84),Check stalls are cool & free; look for lameness or bullying,0.41
+08-02 17:00,2023-08-02,17,C06,REST,Lay down 30 min in last 4 h (normal 63),Check stalls are cool & free; look for lameness or bullying,0.4
+08-02 19:00,2023-08-02,19,C09,REST,Lay down 66 min in last 4 h (normal 141),Check stalls are cool & free; look for lameness or bullying,0.41
+08-03 09:00,2023-08-03,9,BARN,BARN,Barn THI 73 - heat until ~24:00,Start fans + soakers now; check all water troughs,8.88
+08-03 10:00,2023-08-03,10,C07,WATER,No drinking seen in the last 6 h,Check her trough / access to water,0.5
+08-03 11:00,2023-08-03,11,C08,WATER,No drinking seen in the last 6 h,Check her trough / access to water,0.5
+08-03 14:00,2023-08-03,14,C01,REST,Lay down 75 min in last 4 h (normal 152),Check stalls are cool & free; look for lameness or bullying,0.78
+08-03 17:00,2023-08-03,17,C06,REST,Lay down 19 min in last 4 h (normal 61),Check stalls are cool & free; look for lameness or bullying,0.48
+08-03 17:00,2023-08-03,17,C05,REST,Lay down 39 min in last 4 h (normal 101),Check stalls are cool & free; look for lameness or bullying,0.4
+08-03 19:00,2023-08-03,19,C04,HOT,Body temp 39.2 °C (+0.5 vs her normal),Move her to the coolest stalls / soak; check she can reach water,0.69
+08-03 20:00,2023-08-03,20,C09,HOT,Body temp 39.3 °C (+0.5 vs her normal),Move her to the coolest stalls / soak; check she can reach water,0.5

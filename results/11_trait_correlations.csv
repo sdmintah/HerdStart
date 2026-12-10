@@ -1,0 +1,6 @@
+trait,n,spearman_rho,p_value
+milk_mean_kg,10,0.018,0.96
+DIM_mid,10,0.292,0.413
+days_pregnant_mid,5,0.5,0.391
+n_calvings_before,10,0.295,0.408
+n_medical_before,10,0.125,0.73

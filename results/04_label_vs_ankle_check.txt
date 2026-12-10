@@ -1,0 +1,9 @@
+Rows = video label, cols = ankle_lying flag (1 = lying)
+ankle_lying     0     1    All
+label                         
+drinking      155     0    155
+feeding      2254     7   2261
+lying          45  6018   6063
+standing     3275    40   3315
+walking        70     3     73
+All          5799  6068  11867

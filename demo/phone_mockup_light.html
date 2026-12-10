@@ -1,0 +1,369 @@
+<title>HerdStart Phone Light</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#efe9dc; --app:#f7f3ea; --card:#fffdf8; --line:#e6dccb; --ink:#3b3a30; --mute:#7d7565;
+  --chip:#ece4d4; --accent:#6b8f5e; --accent-ink:#ffffff; --frame:#2b2a26;
+  --red:#c94040; --orange:#d9792a; --yellow:#b8930a; --blue:#3a6fc0; --good:#3f8f52; --purple:#8a5cd6;
+  --display:"Fraunces",Georgia,serif; --body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+:root{color-scheme:light}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px;line-height:1.4;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 48px}
+.wrap{max-width:1040px;margin:0 auto}
+header.page h1{font-family:var(--display);font-size:clamp(1.6rem,4vw,2.2rem);margin:0 0 6px;text-wrap:balance}
+header.page p{color:var(--mute);margin:0;max-width:68ch}
+.layout{display:flex;gap:34px;flex-wrap:wrap;justify-content:center;align-items:flex-start;margin-top:24px}
+.phone{width:390px;max-width:100%;height:800px;border-radius:46px;background:var(--frame);padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.18);flex:none}
+.screen{position:relative;height:100%;border-radius:36px;overflow:hidden;background:var(--app);display:flex;flex-direction:column}
+.status{display:flex;justify-content:space-between;padding:10px 22px 4px;font-size:.78rem;font-weight:600}
+.top{display:grid;grid-template-columns:34px 34px 1fr 34px 58px;gap:5px;padding:2px 10px 8px;align-items:center}
+.ib{height:34px;border:1px solid var(--line);background:var(--card);border-radius:10px;color:var(--ink);font:600 .9rem var(--body);cursor:pointer;padding:0;min-width:0}
+.ib.plain{border:0;background:none;font-size:1.25rem;cursor:default}
+.date{height:34px;border-radius:10px;background:var(--chip);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.86rem;white-space:nowrap;overflow:hidden}
+.scroll{flex:1;overflow-y:auto;padding:2px 12px 12px;min-height:0}
+.zoom{display:flex;flex-direction:column;gap:8px}
+.bar{display:grid;grid-template-columns:repeat(4,1fr) 40px 40px;gap:3px;border-top:1px solid var(--line);background:var(--card);padding:6px 6px 16px}
+.bar button{background:none;border:1px solid transparent;border-radius:10px;color:var(--mute);font:600 .6rem var(--body);display:flex;flex-direction:column;align-items:center;gap:1px;padding:5px 0;cursor:pointer;position:relative;min-height:44px;min-width:0}
+.bar button .i{font-size:1.15rem;line-height:1.1}
+.bar button.on{color:var(--accent-ink);background:var(--accent)}
+.bar button.sm{border:1px solid var(--line);font-size:1.15rem;justify-content:center}
+.bar .n{position:absolute;top:1px;right:4px;background:var(--red);color:#fff;border-radius:999px;font-size:.6rem;padding:0 5px}
+button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px 14px}
+.lab{color:var(--mute);font-size:.78rem}
+.eyebrow{font-size:.68rem;letter-spacing:.07em;text-transform:uppercase;font-weight:700;color:var(--mute)}
+.big{font-size:1.2rem;font-weight:800}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:8px 0 6px;text-align:center}
+.metrics b{display:block;font-size:1.4rem;line-height:1.1}
+.metrics span{font-size:.7rem;color:var(--mute)}
+.job{background:var(--card);border:1px solid var(--line);border-left:5px solid var(--red);border-radius:14px;padding:10px 12px}
+.job h3{margin:0 0 2px;font-size:.92rem}
+.job p{margin:0;color:var(--mute);font-size:.8rem}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:8px}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:9px 6px;font:600 .82rem var(--body);cursor:pointer;min-height:42px;width:100%;text-align:center}
+.btn.danger{background:var(--red);color:#fff;border-color:var(--red)}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn.slim{width:auto;padding:6px 12px;min-height:34px;justify-self:start}
+.done{color:var(--good);font-weight:600;font-size:.84rem;margin-top:6px;display:flex;justify-content:space-between}
+.done button{background:none;border:0;color:var(--mute);text-decoration:underline;cursor:pointer;font:inherit}
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 8px;min-height:70px;cursor:pointer;font:600 .86rem var(--body);color:var(--ink);text-align:center}
+.tile small{display:block;font-weight:500;color:var(--mute);font-size:.76rem;margin-top:3px}
+.line{display:grid;grid-template-columns:54px 1fr;gap:6px;padding:3px 0;font-size:.84rem}
+.line .t{color:var(--mute);font-size:.76rem;padding-top:1px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}
+.calhd{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font-size:.64rem;font-weight:700;color:var(--mute);margin:6px 0 3px}
+.cal button,.cal span{border:1px solid var(--line);background:var(--card);border-radius:9px;font:600 .64rem/1.2 var(--body);color:var(--ink);min-height:44px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;min-width:0;padding:0}
+.cal span{border-style:dashed;color:var(--mute);opacity:.5;cursor:default}
+.cal button b{font-size:.76rem}
+.cal button.on{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.cows{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.cowt{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:7px 2px 5px;text-align:center;cursor:pointer;font:600 .72rem var(--body);color:var(--ink);min-width:0}
+.cowt small{display:block;color:var(--mute);font-size:.62rem;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cowt em{display:block;font-style:normal;font-weight:800;font-size:.72rem}
+.av{width:44px;height:44px;border-radius:50%;border:4px solid;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:.78rem;background:var(--chip);margin:0 auto 2px;flex:none}
+.vit{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.vit div{background:var(--chip);border-radius:11px;padding:7px 9px;min-width:0}
+.vit b{display:block;font-size:1.05rem}
+.vit span{font-size:.7rem;color:var(--mute);display:block}
+details.tip summary{list-style:none;display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--mute);color:var(--mute);font:italic 700 .78rem Georgia,serif;cursor:pointer}
+details.tip summary::-webkit-details-marker{display:none}
+details.tip[open] summary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+details.tip div{font-size:.78rem;color:var(--mute);background:var(--chip);border-radius:10px;padding:8px 10px;margin-top:5px}
+details.fold{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px}
+details.fold summary{cursor:pointer;font-weight:700;font-size:.88rem}
+details.fold .in{margin-top:8px;display:grid;gap:6px;font-size:.84rem}
+.person{display:grid;grid-template-columns:1fr auto;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}
+.person:last-child{border-bottom:0}
+.ct{display:grid;grid-template-columns:auto auto;gap:4px}
+.ct .btn{min-height:34px;padding:5px 8px;width:auto;font-size:.76rem}
+.rule{border-left:4px solid;padding:4px 0 4px 9px;font-size:.8rem;margin:4px 0}
+.rh{font-weight:800;font-size:.86rem;margin:8px 0 0}
+.ap{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:.82rem}
+.ap input{accent-color:var(--accent);width:18px;height:18px;flex:none}
+.seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(0,1fr));background:var(--chip);border-radius:10px;padding:3px;gap:3px}
+.seg button{border:0;border-radius:8px;padding:7px 4px;font:600 .76rem var(--body);background:none;color:var(--ink);cursor:pointer}
+.seg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.sheet{position:absolute;inset:0;background:rgba(0,0,0,.35);display:flex;align-items:flex-end;justify-content:flex-end;padding:0 8px 74px;z-index:5}
+.sheet .menu{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px;width:220px;display:grid;gap:6px;box-shadow:0 10px 30px rgba(0,0,0,.2)}
+.sheet.topr{align-items:flex-start;padding:52px 8px 0}
+.station{border:3px solid;border-radius:16px;padding:14px 16px;background:var(--card)}
+.notes{flex:1 1 300px;max-width:520px;min-width:0;display:grid;gap:14px}
+.notes section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px}
+.notes h2{font-family:var(--display);font-size:1.12rem;margin:0 0 6px}
+.notes ul{margin:0;padding-left:18px}
+.notes li{margin:4px 0}
+.prev{display:grid;gap:2px}
+.prev div{display:grid;grid-template-columns:22px 1fr;column-gap:6px;font-size:.8rem;border-bottom:1px solid var(--line);padding:4px 0}
+.prev div:last-child{border-bottom:0}
+.prev i{grid-column:2;font-style:normal;color:var(--mute);font-size:.74rem}
+.prev em{grid-column:2;font-style:normal;font-weight:700;font-size:.78rem;color:#b07800}
+@media (max-width:430px){.phone{height:760px;border-radius:30px;padding:8px}.screen{border-radius:24px}}
+</style>
+
+<div class="wrap">
+<header class="page">
+  <h1>HerdStart, the phone app</h1>
+  <p>The app as it is now, drawn with the real numbers for Thursday 27 July 2023 at 15:00, the hottest day in the MmCows data. Home answers one question, do I need to do anything; everything else is one tap away. Door 5 is broken on purpose (the demo fault).</p>
+</header>
+<div class="layout">
+<div class="phone"><div class="screen" id="app">
+  <div class="status"><span>15:00</span><span>●●● 5G ▮</span></div>
+  <div class="top">
+    <button class="ib plain" id="back" aria-label="Back">🐄</button>
+    <button class="ib" id="dprev" aria-label="Day before">◀</button>
+    <div class="date" id="date">Thu 27 Jul</div>
+    <button class="ib" id="dnext" aria-label="Next day">▶</button>
+    <button class="ib" id="bell" aria-label="Notifications">🔔 2</button>
+  </div>
+  <div class="scroll" id="view"><div class="zoom" id="zoom"></div></div>
+  <nav class="bar" id="bar"></nav>
+  <div class="sheet" id="menuSheet" hidden><div class="menu" id="menuList"></div></div>
+  <div class="sheet topr" id="bellSheet" hidden><div class="menu" style="width:260px">
+    <b style="font-size:.9rem">Notifications · Thu 27 Jul</b>
+    <div class="line"><span class="t">05:00</span><span>🔧 <b>Door 5 did not open</b> · the equipment technician was texted automatically</span></div>
+    <div class="line"><span class="t">06:00</span><span>📋 Morning summary: 💉 4 cows to start synch · 🤖 cooling runs by itself</span></div>
+    <span class="lab">Heat never buzzes: cooling is automatic.</span>
+  </div></div>
+</div></div>
+
+<div class="notes">
+<section><h2>How it is organised</h2><ul>
+  <li><b>Top bar, one row:</b> ← (only after you open something), ◀ date ▶, 🔔.</li>
+  <li><b>🏠 Home</b> fits one screen: the answer, herd health, milk money and what HerdStart saved, the one job that needs you, and four tiles that open in place.</li>
+  <li><b>📋 Plan:</b> today, who to book this week, the next 3 weeks and what's coming, from the herd records.</li>
+  <li><b>🛡️ Prevention checks</b> on every cow card: lameness, heat (estrous), udder (mastitis), heat stress, eating and calving, each 🟢 fine, 🟡 early sign or 🔴 act now, with the small job that prevents a sick cow. Try Cow 09.</li>
+  <li><b>🐄 Cows:</b> a ring and ♥ health score per cow; tap one for her full profile, 🔊 a spoken list of only what to do with her, or the big-print card for the parlor or sort gate.</li>
+  <li><b>📞</b> Contacts: team, vet, technicians, milk buyer and suppliers, with who is available right now, and a 📞 Call or 💬 Text button for each.</li>
+  <li><b>🩺 Vet view:</b> what the vet sees, opened when it suits them: the cows for the next visit, why, readings and early signs, and case notes. No daily texts; one text per booked visit, a call only for emergencies.</li>
+  <li><b>☰</b> everything else, including 📈 what HerdStart looks like at 1,000 cows; <b>⚙️</b> Settings, including 🤖 Rules and Autopilot.</li>
+  <li>Nothing to log: the gates sort cows into the right pens and the cameras record what happened. The only taps are confirmations and calls.</li>
+</ul></section>
+<section><h2>Where the numbers come from</h2><ul>
+  <li>Milk: 721 kg from 16 cows on 27 Jul at the USDA July 2023 all-milk price, $17.40/cwt ≈ $277; $3.52/cwt left after feed.</li>
+  <li>Herd health 88% = 14 of 16 cows with no health flag (Cows 03 and 07 being cooled).</li>
+  <li>Saved ≈ $30 = about 70 min of time at $18/h (4 automatic jobs incl. texting the technician, 6 needless buzzes avoided) + 24 kg of milk kept by cooling. These follow the app's estimate rules, which are tunable in Settings.</li>
+  <li>Plan: Cows 08, 11 and 13 calved in Feb–Mar with no breeding since, and so did Cow 09 (see below); Cow 15 lost her pregnancy on 17 Jul, so her next heat is due Mon 7 Aug; Cow 04 dries off on 4 Oct.</li>
+  <li>Cow 09: her records stop at a pregnancy in Nov 2021 and a dry-off in Jul 2022, with no calving entered. The parlor's 188 days in milk on 27 Jul puts her calving at ~20 Jan 2023, so the app treats her as open with no breeding since, instead of showing ❓.</li>
+  <li>Cow 15: 45.1 kg today vs her usual 48.5 kg (her 6 previous days). She has no wearables, so there is no temperature or mood.</li>
+  <li>Health scores here were applied by hand with the app's rules, so the live app may differ slightly. Contacts show example roles and hours only; the clinic numbers are real.</li>
+  <li>The date arrows change only the date label; this drawing has 27 Jul.</li>
+</ul></section>
+</div>
+</div>
+</div>
+
+<script>
+(function(){
+  var S={tab:'home',page:'main',sec:null,cow:null,station:false,psel:null,door:false,fs:1,di:5,
+    days:['Sat 22 Jul','Sun 23 Jul','Mon 24 Jul','Tue 25 Jul','Wed 26 Jul','Thu 27 Jul','Fri 28 Jul','Sat 29 Jul','Sun 30 Jul','Mon 31 Jul','Tue 1 Aug','Wed 2 Aug','Thu 3 Aug']};
+  var hist=[];
+  var $=function(id){return document.getElementById(id);};
+  function tip(t){return '<details class="tip"><summary>i</summary><div>'+t+'</div></details>';}
+  function line(t,txt){return '<div class="line"><span class="t">'+t+'</span><span>'+txt+'</span></div>';}
+  var BACKBTN='<button class="btn slim" data-back="1">← Back</button>';
+  function snap(){return JSON.stringify({tab:S.tab,page:S.page,sec:S.sec,cow:S.cow,psel:S.psel,station:S.station});}
+  function go(ch){hist.push(snap()); if(hist.length>30)hist.shift(); for(var k in ch)S[k]=ch[k]; draw(true);}
+  function atHome(){return S.tab==='home'&&S.page==='main'&&!S.sec;}
+  function back(){if(!hist.length){S.page='main';S.sec=null;S.cow=null;S.psel=null;draw(true);return;} var o=JSON.parse(hist.pop()); for(var k in o)S[k]=o[k]; draw(true);}
+
+  /* ---------------- Home ---------------- */
+  function doorJob(){
+    return '<div class="job"><h3>🔧 Door 5 did not open</h3><p>Since 05:00 · breeding cows are not being held<br>📲 Equipment technician (on call) was texted automatically at 05:00</p>'+
+      (S.door?'<div class="done"><span>✓ 15:00 · 🔧 Fixed</span><button data-undo="1">Undo</button></div>':
+      '<div class="row2"><button class="btn danger" data-fix="1">🔧 Fixed</button><button class="btn">📞 Call the technician</button></div>')+'</div>';
+  }
+  function home(){
+    if(S.sec) return homeSec();
+    var n=S.door?0:1;
+    var head=n?'<div class="big" style="color:var(--red)">🔴 1 thing needs you</div>':'<div class="big" style="color:var(--good)">🟢 Nothing needs you</div>';
+    var h='<div class="card">'+head+'<div class="metrics"><div><b style="color:var(--orange)">88%</b><span>herd healthy</span></div><div><b>$277</b><span>milk today</span></div><div><b style="color:var(--good)">$30</b><span>saved by HerdStart</span></div></div>'+
+      '<div style="font-size:.84rem">★★★☆☆ OK day. A few cows need a look; the rest is handled.</div></div>';
+    if(n) h+=doorJob();
+    h+='<div class="tiles">'+[['watch','👀 Watching','1 cow group'],['auto','🤖 Done by the barn','4 today'],['gate','🎯 Gate &amp; parlor','3 queued'],['check','📋 Check-up','4 due this week']]
+      .map(function(t){return '<button class="tile" data-sec="'+t[0]+'">'+t[1]+'<small>'+t[2]+'</small></button>';}).join('')+'</div>';
+    return h;
+  }
+  function homeSec(){
+    var b='<button class="btn slim" data-back="1">← Home</button>';
+    if(S.sec==='watch') return b+'<div class="card"><b>👀 Watching · 1</b><div class="job" style="border-left-color:var(--yellow);margin:8px 0">'+
+      '<h3>🥵 Being cooled automatically: Cow 03, Cow 07</h3><p>Fans and soakers are on. Nothing to do.</p></div>'+
+      tip('A watched cow only becomes a call if she gets worse: still hot 3 h after cooling started, above 39.5 °C, or a fever together with low milk or low walking. Change these in 🤖 Rules.')+'</div>';
+    if(S.sec==='auto') return b+'<div class="card"><b>🤖 Done by the barn today · 4</b>'+line('00:00','🌀 <b>Fans on</b> · barn THI reached 71 (line 70)')+
+      line('05:00',S.door?'🚪 <b>Door 5 held 4 cows</b> after milking':'🚪 <b>Door 5 did NOT respond ❌</b>')+line('05:00','📲 <b>Equipment technician texted automatically</b> (on call)')+line('08:00','🚿 <b>Soakers on</b> · barn THI reached 76 (line 75)')+'</div>';
+    if(S.sec==='gate') return b+'<div class="card"><b>🎯 At the gate &amp; parlor · 3</b>'+line('next milking','🚪 Held at Door 5 for breeding work: Cow 08, 09, 11, 13, 15')+
+      line('today','🩺 Held at Door 5 for the vet visit: Cow 08, 09, 11, 13')+line('Mon 7','💕 Held for breeding if in heat (camera / walking): Cow 15')+
+      tip('Single cows get their job where they already are: sorted by the gate to the right pen, or checked while standing in the parlor. Nobody rounds them up.')+'</div>';
+    if(S.sec==='check') return b+'<div class="card"><b>📋 Check-up · since Wed 26 Jul 15:00</b><div style="margin-top:6px">🤖 <b>4</b> things done by the barn</div>'+
+      '<div>📅 Due in the next 7 days: 💉 4 synch starts (one vet visit)</div><div>🧺 Coming up: Cow 04 dries off Wed 4 Oct</div></div><button class="btn" data-tab="plan">📋 Open the plan</button>';
+    return b;
+  }
+  /* ---------------- Plan ---------------- */
+  function plan(){
+    var h='<div class="card"><div class="eyebrow">Today · Thu 27 Jul</div>'+line('Thu 27','💉 <b>No heat seen: start a synch program</b> · Cow 08, 09, 11, 13')+
+      '<div class="row2"><button class="btn" data-menu="doit">⚡ Jobs for you ('+(S.door?0:1)+')</button><button class="btn" data-menu="breed">💕 Breeding groups</button></div></div>';
+    h+='<div class="card"><div class="eyebrow">This week</div><div style="font-size:.84rem;margin:4px 0">🤖 <b>One vet visit Thu 27</b> for 4 cows (Cow 08, 09, 11, 13), grouped by your preset</div><div class="lab">No heats expected this week.</div></div>';
+    h+='<div class="card"><div class="eyebrow">📅 Next 3 weeks</div><div class="calhd">'+'MTWTFSS'.split('').map(function(c){return '<span>'+c+'</span>';}).join('')+'</div><div class="cal">';
+    for(var i=0;i<28;i++){var dd=24+i,mon=dd>31?'Aug':'Jul',dn=dd>31?dd-31:dd,k=mon+' '+dn,live=(mon==='Jul'&&dn>=27)||(mon==='Aug'&&dn<=16);
+      if(!live){h+='<span>'+dn+'</span>';continue;}
+      var ic=k==='Jul 27'?'💉4':k==='Aug 7'?'💕1':'·';
+      h+='<button data-pd="'+k+'" class="'+(S.psel===k?'on':'')+'"><b>'+dn+'</b>'+ic+'</button>';}
+    h+='</div>';
+    if(S.psel){var ev={'Jul 27':'💉 <b>Start a synch program</b> · Cow 08, 09, 11, 13','Aug 7':'💕 <b>Heat expected: breed ~12 h after first signs</b> · Cow 15'}[S.psel];
+      h+='<div style="margin-top:8px"><b>'+S.psel+'</b>'+line(S.psel.split(' ')[1],ev||'Nothing planned.')+BACKBTN+'</div>';}
+    h+='</div><div class="card"><div class="eyebrow">Coming up · next 3 months</div>'+line('Wed 4 Oct','🧺 <b>Dry off (60 d before calving)</b> · Cow 04, day 154')+'</div>';
+    return h+tip('Built from the farm\'s own records: the 21-day heat cycle, a pregnancy check 28–35 days after breeding, the 50-day wait after calving, and days pregnant (dry off at day 223, close-up pen at 262, calving at ~283). The camera and walking confirm a heat on the day.');
+  }
+  /* ---------------- Cows ---------------- */
+  var COWS=[['01','var(--good)','🤰 day 91',100],['02','var(--good)','🤰 day 56',100],['03','var(--orange)','🥵 Being cooled',75],['04','var(--blue)','🤰 day 154',100],
+            ['05','var(--good)','🤰 day 70',100],['06','var(--good)','🤰 day 49',100],['07','var(--orange)','🥵 Being cooled',75],['08','var(--blue)','🔓 open',100],
+            ['09','var(--yellow)','🌾 Eating less',92],['10','var(--good)','🤰 day 42',100],['11','var(--blue)','🔓 open',100],['12','var(--blue)','🤰 day 105',100],
+            ['13','var(--blue)','🔓 open',100],['14','var(--blue)','🤰 day 120',100],['15','var(--blue)','🔓 open',100],['16','var(--blue)','⛔ do not breed',100]];
+  function pcol(p){return p>=85?'var(--good)':p>=70?'var(--orange)':'var(--red)';}
+  function cows(){
+    if(S.cow) return cowDetail(S.cow);
+    return '<div class="cows">'+COWS.map(function(c){return '<button class="cowt" data-cow="'+c[0]+'"><div class="av" style="border-color:'+c[1]+'">'+c[0]+'</div>Cow '+c[0]+'<small>'+c[2]+'</small><em style="color:'+pcol(c[3])+'">♥ '+c[3]+'</em></button>';}).join('')+'</div>'+
+      tip('Ring colour: 🟠 a health check now; otherwise her stage of pregnancy (green, blue, purple thirds; amber dry-off; orange close-up) or blue = open. ♥ = health points out of 100. Tap a cow for her full profile.');
+  }
+  function prev(rows){return '<div class="card"><b>🛡️ Prevention checks</b> <span class="lab">· 🟢 fine · 🟡 early sign · 🔴 act now</span><div class="prev">'+rows.map(function(r){return '<div><span>'+r[0]+'</span><b>'+r[1]+'</b><i>'+r[2]+'</i>'+(r[3]?'<em>➡️ '+r[3]+'</em>':'')+'</div>';}).join('')+'</div></div>';}
+  var SAY15='Cow 15. To do: Door 5 sorts her to the breeding pen. On Monday 7 August, hold her for breeding if she is in heat.';
+  function cowDetail(id){
+    var c=COWS.filter(function(x){return x[0]===id;})[0];
+    var b='<button class="btn slim" data-back="1">← Back to all cows</button>';
+    var head='<div style="display:flex;gap:10px;align-items:center"><div class="av" style="border-color:'+c[1]+';margin:0">'+c[0]+'</div><div style="min-width:0"><div style="font-size:1.1rem;font-weight:800">Cow '+c[0]+
+      ' <span style="font-size:.84rem;color:'+pcol(c[3])+'">♥ '+c[3]+' '+(c[3]>=85?'Good':'Fair')+'</span></div><div class="lab">'+c[2]+(id==='15'?' · lactation 4':'')+'</div></div></div>';
+    if(id==='09') return b+'<div class="card">'+head+'<div style="font-size:.84rem;margin-top:8px">🔓 <b>Open, calved ~20 Jan 2023, no breeding since</b><br><span class="lab">Her herd records stop at a pregnancy check in Nov 2021 and a dry-off in Jul 2022; nobody entered her calving. The parlor counts 188 days in milk on 27 Jul, so she calved about 20 Jan. HerdStart fills that in by itself, so nothing needs logging.</span></div></div>'+
+      prev([['🟡','🦶 Lameness','lay down 31 of 240 min around noon (usual 96)','check her feet now, while she stands'],['🟡','🌾 Eating','148 min today vs her usual ~224 (−34%)','check feed access; a call if it lasts'],['🟢','🧪 Udder (mastitis)','48 kg, milk normal',''],['🟢','🥵 Heat stress','38.6 °C',''],['🟡','💕 Heat (estrous)','no heat seen since calving','Door 5 → vet pen: start a synch program']])+
+      tip('Prevention, not treatment: each line looks for the early sign and gives the small job that stops it becoming a sick cow. Mastitis: there is no milk-conductivity or cell-count sensor in this data, so a milk dip is the only early hint.');
+    if(id!=='15') return b+'<div class="card">'+head+'<p class="lab" style="margin:8px 0 0">This drawing has the full profile for Cows 09 and 15. In the app every cow has the same profile.</p></div>';
+    var ctl='<div class="row2"><button class="btn" data-say="1">🔊 What to do with her</button><button class="btn '+(S.station?'primary':'')+'" data-station="1">📟 Parlor / gate card</button></div>';
+    if(S.station) return b+'<div class="card">'+head+ctl+'</div><div class="station" style="border-color:var(--good)"><div style="display:flex;justify-content:space-between;align-items:center"><span style="font-size:2.2rem;font-weight:900">COW 15</span><span style="font-size:1.9rem;font-weight:900;color:var(--good)">100</span></div>'+
+      '<div style="font-size:1.05rem;margin:4px 0">🔓 open</div><div>🌡️ — · 🥛 45 kg · 💕 heat expected Mon 7 Aug</div><div style="font-size:1.15rem;font-weight:800;margin-top:10px">➡️ Held at Door 5 for breeding work<br>➡️ Mon 7 Aug: held if in heat</div></div>';
+    return b+'<div class="card">'+head+tip('Health points start at 100; nothing taken off today. No camera or leg-tag data for her today, so no mood estimate.')+ctl+'</div>'+
+      '<div class="vit"><div><span>🌡️ Temperature</span><b>—</b><span>no bolus</span></div><div><span>🥛 Milk today</span><b>45 kg</b><span>usual 49 · 7 d ▃▃▃▄█▅▁</span></div>'+
+      '<div><span>🛏️ Resting</span><b>—</b><span>no leg tag</span></div><div><span>🌾 Eating</span><b>—</b><span>no camera data</span></div>'+
+      '<div><span>🚶 Walking</span><b>—</b><span>no walking data</span></div><div><span>🦶 Lameness</span><b>None seen</b><span>today</span></div>'+
+      '<div style="grid-column:1/-1"><span>💕 Heat (estrous)</span><b>Heat expected · Mon 7 Aug</b><span>21 days after she lost her pregnancy on 17 Jul</span></div></div>'+
+      prev([['🟢','🧪 Udder (mastitis)','45 kg, usual 49 (−7%)',''],['🟡','💕 Heat (estrous)','next heat due Mon 7 Aug','Door 5 → breeding pen'],['⚪','🦶 Lameness','no leg-tag or camera data today','']])+
+      '<div class="card"><b>⏱ Key moments today</b>'+line('07:00','🥛 Milked 45 kg (usual 49)')+'</div>'+
+      '<div class="card"><b>🎯 At the gate &amp; parlor</b><div style="font-size:.84rem">🚪 Held at Door 5 for breeding work<br>💕 Mon 7 Aug: held for breeding if in heat</div></div>'+
+      '<details class="fold"><summary>📋 Breeding records (6 recent)</summary><div class="in">'+
+      line('17 Jul','⚠️ Pregnancy lost')+line('10 Jul','🤰 Pregnancy check: pregnant · 39 days')+line('3 Jul','🤰 Pregnancy check: pregnant')+line('1 Jun','💉 Bred')+line('29 May','🔓 Check: open')+line('27 Apr','💉 Bred')+'</div></details>'+
+      tip('Seen by: 📷 cameras, 🥛 parlor, 📋 herd records');
+  }
+  /* ---------------- Contacts ---------------- */
+  var PEOPLE=[['👷 Team','Herd manager','Every day 06–18','🟢','Available now · until 18:00'],['👷 Team','Milker, evening shift','Every day 12–20','🟢','Available now · until 20:00'],['👷 Team','Milker, morning shift','Every day 04–12','⚪','Back Fri 04:00'],
+    ['🩺 Vet','Herd vet','Mon–Fri 08–17','🟢','Available now · until 17:00'],
+    ['🔧 Technicians','Milking-system / equipment tech','Every day 07–19','🟢','Available now · until 19:00'],['🔧 Technicians','Electrician','Mon–Fri 07–17','🟢','Available now · until 17:00'],['🔧 Technicians','Hoof trimmer','Mon–Fri 07–16','🟢','Available now · until 16:00'],['🔧 Technicians','AI technician','Mon–Sat 06–14','⚪','Back Fri 06:00'],
+    ['🥛 Milk buyer','Milk co-op / buyer','Mon–Fri 08–17','🟢','Available now · until 17:00'],['🥛 Milk buyer','Milk hauler','Every day 05–21','🟢','Available now · until 21:00'],
+    ['🌾 Suppliers','Feed supplier','Mon–Sat 07–17','🟢','Available now · until 17:00']];
+  function call(){
+    var free=PEOPLE.filter(function(p){return p[3]==='🟢';}).length, g=null;
+    var h='<div class="big">📞 Contacts · <span style="color:var(--good)">'+free+' available now</span></div><div class="job" style="padding:8px 12px"><b>🚨 Emergency (fire, injury): 911</b></div>';
+    PEOPLE.forEach(function(p){ if(p[0]!==g){ if(g)h+='</div>'; g=p[0]; h+='<div class="card"><b>'+g+'</b>'; }
+      h+='<div class="person"><div style="min-width:0">'+p[3]+' <b>'+p[1]+'</b> · <span class="lab">add a name</span><br><span class="lab">'+p[4]+' · '+p[2]+'</span></div>'+
+        '<div class="ct"><button class="btn'+(p[3]==='🟢'?' primary':'')+'" data-ct="call" data-who="'+p[1]+'">📞 Call</button><button class="btn" data-ct="text" data-who="'+p[1]+'">💬 Text</button></div></div>'; });
+    h+='<div class="lab" id="ctNote" style="min-height:1em"></div>';
+    h+='</div><details class="fold"><summary>✏️ Edit contacts and hours</summary><div class="in"><span class="lab">A table: group, role, name, phone, days, from, to, on call. Type the real names and numbers once.</span></div></details>';
+    h+='<button class="btn" data-menu="vetview">🩺 Open the vet view (what your vet sees)</button>';
+    h+='<details class="fold"><summary>🩺 Vet: case notes and local clinics</summary><div class="in"><div style="background:var(--chip);border-radius:10px;padding:8px;font:12px/1.4 ui-monospace,Menlo,monospace">Farm: Champaign County, IL · 16 cows<br>No sick cows flagged today.</div>'+
+      '<b>UI Veterinary Teaching Hospital, Large Animal Clinic</b><span class="lab">217-333-2000 · emergency (24 h) · 217-333-2001 · farm visits</span>'+
+      '<b>UI Veterinary Diagnostic Laboratory</b><span class="lab">217-333-1620 · samples to confirm an outbreak</span>'+
+      '<b>Illinois Dept. of Agriculture, Animal Health</b><span class="lab">217-782-4944 · report a contagious disease</span></div></details>';
+    return h+tip('Availability uses each person\'s days and hours; 🟠 = reachable after hours for emergencies. The roles and hours are examples; the clinic numbers are real (checked 14 Nov 2026).');
+  }
+  /* ---------------- ☰ screens ---------------- */
+  function vetview(){
+    function cw(n,why,more){return '<details class="fold"><summary>Cow '+n+' · '+why+'</summary><div class="in">'+more+'</div></details>';}
+    return '<div class="big">🩺 Vet view · Thu 27 Jul</div><div class="lab">Champaign County, IL · 16 cows · opened by the vet when it suits them</div>'+
+      '<div class="card"><b style="font-size:1.05rem">4 cows for your next visit</b><br><span class="lab">2 more watched by HerdStart (Cows 03, 07 being cooled) · no action needed</span></div>'+
+      cw('08','💉 synch start','No heat seen since calving in Feb–Mar. Held at Door 5.')+
+      cw('09','💉 synch start · early signs','Calved ~20 Jan (188 days in milk). 🌡️ 38.6 °C · 🥛 48 kg. Early signs: lay down 31 of 240 min around noon (usual 96), eating −34%. Feet checked in the parlor.')+
+      cw('11','💉 synch start','No heat seen since calving. Held at Door 5.')+cw('13','💉 synch start','No heat seen since calving. Held at Door 5.')+
+      '<details class="fold"><summary>📋 Case notes (copy into your records)</summary><div class="in"><div style="background:var(--chip);border-radius:10px;padding:8px;font:12px/1.4 ui-monospace,Menlo,monospace">Farm: Champaign County, IL · 16 cows · Thu 27 Jul 2023<br>Synch start: Cows 08, 09, 11, 13.<br>No sick cows flagged.</div></div></details>'+
+      tip('No daily texts to the vet. They get one text when the farmer books a visit, with a link to this page, and an immediate call only for an emergency (an outbreak or a very sick cow). Everything else waits here until they look.');}
+  function scale(){
+    function r(a,b,c){return '<div class="line" style="grid-template-columns:1.4fr .8fr 1fr;border-bottom:1px solid var(--line);padding:6px 0"><span>'+a+'</span><span class="lab">'+b+'</span><b>'+c+'</b></div>';}
+    return '<div class="big">📈 HerdStart at 1,000 cows</div><div class="card">'+
+      '<div class="line" style="grid-template-columns:1.4fr .8fr 1fr"><span></span><span class="eyebrow">16 cows</span><span class="eyebrow">1,000 cows</span></div>'+
+      r('🥛 Milk a day','721 kg','≈ 45,000 kg')+r('🌀 Kept by cooling, hot day','$9','≈ $575')+r('🔔 Single-cow alerts, old way','8','≈ 500')+
+      r('📱 HerdStart messages','2','1 plan + real jobs')+r('💊 Milk kept sellable, treat one cow','$258/day','≈ $17,000/day')+r('📲 Apps to check','1','1')+'</div>'+
+      tip('Projection: each per-cow number measured on the 16 MmCows cows on Thu 27 Jul (45 kg milk, 1.5 kg kept by cooling, 0.5 alerts per cow on a hot day), × 1,000, at $17.40/cwt. Jobs that truly need a person (heats, sick cows) also grow with the herd; the data is too small to put a number on them. The install grows with the barn: cameras per pen and at each door, one barn server.');}
+  function doit(){return '<div class="big">⚡ All jobs · '+(S.door?0:1)+' to do</div>'+doorJob()+'<div class="job" style="border-left-color:var(--yellow)"><h3>🥵 Being cooled automatically: Cow 03, Cow 07</h3><p>Fans and soakers are on. Nothing to do.</p></div>'+
+    '<div class="job" style="border-left-color:var(--blue)"><h3>🔓 Open, ready to breed (4)</h3><p>Cow 08, 09, 11, 13 · Door 5 sorts them for the vet</p><div class="row2" style="grid-template-columns:1fr"><button class="btn">📞 Ask the vet to start Ovsynch</button></div></div>';}
+  function barn(){return '<div class="card"><div class="eyebrow">Barn now · 15:00</div><div style="display:flex;align-items:center;gap:12px;margin-top:4px"><span style="font-size:2.4rem">🔥</span><span style="font-family:var(--display);font-size:2.6rem;font-weight:700">82</span><span class="lab">THI</span></div><b>🔴 Very hot, cooling running</b>'+
+    '<div class="vit" style="margin-top:8px"><div><span>Outside</span><b>32 °C</b></div><div><span>Barn</span><b>31 °C</b></div><div><span>Humidity</span><b>62%</b></div><div><span>Milk tomorrow</span><b>−14 kg</b><span>±11</span></div></div></div>';}
+  function breed(){return '<div class="big">💕 Breeding, managed in groups</div><div class="job" style="border-left-color:var(--blue)"><h3>🔓 Open, ready to breed (4)</h3><p>Cow 08, 09, 11, 13 · start a synch program</p></div>'+
+    '<div class="job" style="border-left-color:var(--blue)"><h3>🔓 Lost her pregnancy (1)</h3><p>Cow 15 · next heat Mon 7 Aug</p></div><div class="job" style="border-left-color:var(--good)"><h3>🤰 Pregnant (10)</h3><p>Rings show how far along: green 1st third, blue 2nd third</p></div>';}
+  function market(){return '<div class="card"><div class="eyebrow">💲 Milk prices · July 2023 (USDA)</div><div class="metrics"><div><b>$17.40</b><span>all-milk /cwt</span></div><div><b>$13.77</b><span>Class III</span></div><div><b>$18.26</b><span>Class IV</span></div></div>'+
+    '<div class="eyebrow" style="margin-top:6px">Left after feed</div><div style="font-family:var(--display);font-size:2rem;font-weight:700;color:var(--red)">$3.52<span style="font-size:.9rem"> /cwt</span></div><div class="lab">Under the $9.50 Dairy Margin Coverage line: DMC would pay this month.</div></div>';}
+  function cam(){return '<div class="card"><b>📹 Camera replay</b><p class="lab" style="margin:4px 0 8px">Available for Tue 25 Jul, 12:00–15:00. On other days alerts come from the cow sensors.</p>'+
+    '<div style="aspect-ratio:16/10;max-width:100%;border-radius:10px;background:linear-gradient(160deg,#6d7a63,#3d4637);display:flex;align-items:flex-end;padding:8px;color:#fff;font-size:.74rem;font-weight:600">4 barn cameras · 2×2 view</div>'+
+    '<div class="row2" style="grid-template-columns:1fr 1.6fr 1fr"><button class="btn">⏪</button><button class="btn primary">▶ Play</button><button class="btn">⏩</button></div></div>';}
+  function sensors(){return BACKBTN+'<div class="big">📡 What every sensor is reading</div><div class="vit"><div><span>🌡️ Body temp · Cow 03</span><b>38.9 °C</b><span>usual 38.4</span></div><div><span>🦒 Collar movement</span><b>0.73 m/s²</b><span>normal</span></div>'+
+    '<div><span>🛏️ Lying · Cow 03</span><b>15%</b><span>normal</span></div><div><span>🏠 Barn avg</span><b>THI 82</b><span>very hot</span></div></div>'+tip('Alert settings, barn controls and connecting more sensors are in ⚙️ Settings.');}
+  function rules(){
+    function r(col,ic,w,t){return '<div class="rule" style="border-color:'+col+'"><b>'+ic+' When</b> '+w+'<br><b>➡️ Then</b> '+t+'</div>';}
+    return BACKBTN+'<div class="big">🤖 Rules · what HerdStart does without you</div>'+
+      '<div class="rh" style="color:var(--good)">🏠 Barn does it</div>'+r('var(--good)','🌀','barn THI reaches 70','fans on (off again 2 below)')+r('var(--good)','🚿','barn THI reaches 75','soakers on')+
+      '<div class="rh" style="color:var(--blue)">🎯 Gate &amp; parlor</div>'+r('var(--blue)','🚪','a cow needs breeding work','Door 5 sorts her to the breeding pen after milking')+r('var(--blue)','🩺','3+ cows need a check','one vet visit; the gate holds them that day')+r('var(--blue)','🧺','a cow reaches day 223 / 262','sorted to the dry-off / close-up pen')+
+      '<div class="rh" style="color:var(--yellow)">👀 Watches, then calls you</div>'+r('var(--yellow)','🌡️','body temperature stays above 39.2 °C','cooled and watched; still hot after 3 h = 🤒 call + vet notes')+r('var(--yellow)','🥛','milk below 85% of usual','watched only; a call together with a fever, low walking or lameness')+
+      '<div class="rh" style="color:var(--red)">🔴 Calls you now</div>'+r('var(--red)','💕','in heat / timed-AI day','buzz: the window is ~12 h')+r('var(--red)','🔧','equipment fails','buzz with the fix / technician button')+r('var(--red)','🚨','tornado, flash flood or barn fire','buzzes always, even in quiet hours');}
+  function ask(){return '<div class="big">💬 Ask HerdStart</div><div class="card" style="font-size:.84rem"><b>You:</b> Why is Cow 03 orange?<br><br><b>HerdStart:</b> She is hot (barn THI 82) and being cooled with the barn. If she is still hot 3 hours after cooling started, or stops eating, I will call you.</div>'+
+    '<div class="row2" style="grid-template-columns:1fr 42px 42px"><div class="date" style="justify-content:flex-start;padding:0 10px;color:var(--mute)">Type, 📷 or 🎤…</div><button class="btn">📷</button><button class="btn">🎤</button></div>'+
+    tip('Example exchange. In the app, answers come from Claude using today\'s herd data; photos and voice notes are supported.');}
+  function settings(){
+    function fold(t,body,open){return '<details class="fold"'+(open?' open':'')+'><summary>'+t+'</summary><div class="in">'+body+'</div></details>';}
+    return BACKBTN+'<div class="big">⚙️ Settings</div>'+
+      '<div class="row2"><button class="btn" data-page="rules">🤖 Rules</button><button class="btn" data-page="sensors">📡 Sensors</button></div>'+
+      fold('🕒 Time &amp; cow','<span class="lab">Time of day</span><div class="date">15:00 ▾</div><span class="lab">Cow</span><div class="date">🐄 Whole herd ▾</div>',true)+
+      fold('🎨 Look &amp; text size','<span class="lab">Text size (try it)</span><div class="seg">'+[['S',.92],['M',1],['L',1.1],['XL',1.2]].map(function(x){return '<button data-fs="'+x[1]+'" class="'+(S.fs===x[1]?'on':'')+'">'+x[0]+'</button>';}).join('')+'</div>')+
+      fold('🤖 Autopilot presets','<label class="ap">🌀🚿 Fans &amp; soakers run themselves<input type="checkbox" checked></label><label class="ap">🚪 Door 5 holds cows to breed<input type="checkbox" checked></label><label class="ap">🩺 One vet visit when 3+ cows need a check<input type="checkbox" checked></label><label class="ap">💕 Heat calendar (21-day cycle)<input type="checkbox" checked></label><label class="ap">🧺 Dry-off &amp; calving reminders<input type="checkbox" checked></label>')+
+      fold('💚 Money estimates (Home)','<span class="lab">Labour $18/h · a day a cow stays open $4 · milk kept by cooling 1.5 kg/cow</span>')+
+      fold('📦 Data','<span class="lab">📷 Camera-first (recommended): cameras + barn + parlor + herd records. Wearables are optional.</span>')+
+      fold('⚙️ Adjust alerts &amp; sensors','<span class="lab">When HerdStart alerts you, quiet hours, how long to wait.</span>')+
+      fold('🌀 Barn controls','<span class="lab">Fans and soakers: Auto / On / Off and their THI lines; sort gate name and hour.</span>')+
+      fold('🔌 Connect more sensors','<span class="lab">Robotic milker, collars, scales, wash system: export a CSV and pick the columns.</span>');
+  }
+  var R={home:home,plan:plan,cows:cows,call:call,doit:doit,barn:barn,breed:breed,market:market,cam:cam,ask:ask,scale:scale,vetview:vetview};
+  var P={settings:settings,rules:rules,sensors:sensors};
+  var BAR=[['home','🏠','Home'],['plan','📋','Plan'],['cows','🐄','Cows'],['call','📞','']];
+  function draw(top){
+    $('zoom').innerHTML=S.page!=='main'?P[S.page]():R[S.tab]();
+    $('zoom').style.zoom=S.fs;
+    if(top)$('view').scrollTop=0;
+    var b=$('back'), showBack=hist.length>0&&!atHome();
+    b.textContent=showBack?'←':'🐄'; b.className='ib'+(showBack?'':' plain');
+    $('bar').innerHTML=BAR.map(function(t){return '<button class="'+(t[0]===S.tab&&S.page==='main'?'on':'')+'" data-tab="'+t[0]+'" aria-label="'+(t[2]||'Contacts')+'"><span class="i">'+t[1]+'</span>'+t[2]+(t[0]==='home'&&!S.door?'<span class="n">1</span>':'')+'</button>';}).join('')+
+      '<button class="sm" id="menuBtn" aria-label="More">☰</button><button class="sm" id="gearBtn" aria-label="Settings">⚙️</button>';
+  }
+  $('menuList').innerHTML=[['doit','⚡ All jobs'],['barn','🌡️ Barn'],['breed','💕 Breeding'],['market','💲 Market'],['scale','📈 At 1,000 cows'],['vetview','🩺 Vet view'],['cam','📹 Camera'],['rules','🤖 Rules'],['sensors','📡 Sensors'],['ask','💬 Ask HerdStart']]
+    .map(function(m){return '<button class="btn" data-menu="'+m[0]+'">'+m[1]+'</button>';}).join('');
+  $('app').addEventListener('click',function(e){
+    var t=e.target, x;
+    if(t.closest('#menuBtn')){$('menuSheet').hidden=false;return;}
+    if(t.closest('#gearBtn')){go({page:'settings',sec:null});return;}
+    if(t.closest('#bell')){$('bellSheet').hidden=false;return;}
+    if(t.id==='menuSheet'||t.id==='bellSheet'){t.hidden=true;return;}
+    if((x=t.closest('[data-menu]'))){$('menuSheet').hidden=true; var k=x.dataset.menu; if(P[k])go({page:k}); else go({tab:k,page:'main',sec:null,cow:null}); return;}
+    if(t.closest('#back')){if(hist.length&&!atHome())back();return;}
+    if(t.closest('#dprev')||t.closest('#dnext')){S.di=Math.max(0,Math.min(S.days.length-1,S.di+(t.closest('#dprev')?-1:1)));$('date').textContent=S.days[S.di];return;}
+    if((x=t.closest('[data-tab]'))){go({tab:x.dataset.tab,page:'main',sec:null,cow:null,psel:null,station:false});return;}
+    if((x=t.closest('[data-page]'))){go({page:x.dataset.page});return;}
+    if((x=t.closest('[data-sec]'))){go({sec:x.dataset.sec});return;}
+    if((x=t.closest('[data-cow]'))){go({cow:x.dataset.cow,station:false});return;}
+    if((x=t.closest('[data-pd]'))){var y=$('view').scrollTop;go({psel:x.dataset.pd});$('view').scrollTop=y;return;}
+    if(t.closest('[data-back]')){back();return;}
+    if(t.closest('[data-fix]')){S.door=true;draw();return;}
+    if(t.closest('[data-undo]')){S.door=false;draw();return;}
+    if(t.closest('[data-station]')){S.station=!S.station;draw();return;}
+    if((x=t.closest('[data-fs]'))){S.fs=parseFloat(x.dataset.fs);draw();return;}
+    if((x=t.closest('[data-ct]'))){var n=$('ctNote'); if(n)n.textContent=(x.dataset.ct==='call'?'📞 Would call ':'💬 Would open a text to ')+x.dataset.who+' once their number is added under ✏️ Edit contacts.';return;}
+    if(t.closest('[data-say]')){try{speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(SAY15));}catch(err){}return;}
+  });
+  draw(true);
+})();
+</script>

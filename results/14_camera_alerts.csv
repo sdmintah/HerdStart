@@ -1,0 +1,21 @@
+ts,cow,code,reason,action,time
+1690305686,C14,WATER,Standing at the water trough for 2+ minutes,Check trough flow / crowding,12:21:26
+1690308011,C03,REST,Lay down 13 min in the last hour (her normal 40),Check stalls are cool and free,13:00:11
+1690308011,C09,REST,Lay down 0 min in the last hour (her normal 30),Check stalls are cool and free,13:00:11
+1690308011,C14,REST,Lay down 1 min in the last hour (her normal 33),Check stalls are cool and free,13:00:11
+1690309541,C15,REST,Lay down 3 min in the last hour (her normal 33),Check stalls are cool and free,13:25:41
+1690310336,C08,REST,Lay down 13 min in the last hour (her normal 27),Check stalls are cool and free,13:38:56
+1690310336,C12,REST,Lay down 16 min in the last hour (her normal 33),Check stalls are cool and free,13:38:56
+1690311611,C02,REST,Lay down 1 min in the last hour (her normal 26),Check stalls are cool and free,14:00:11
+1690311611,C09,REST,Lay down 0 min in the last hour (her normal 36),Check stalls are cool and free,14:00:11
+1690311701,C13,REST,Lay down 15 min in the last hour (her normal 31),Check stalls are cool and free,14:01:41
+1690312631,C13,WATER,Standing at the water trough for 2+ minutes,Check trough flow / crowding,14:17:11
+1690312901,C16,REST,Lay down 15 min in the last hour (her normal 31),Check stalls are cool and free,14:21:41
+1690312991,C11,REST,Lay down 15 min in the last hour (her normal 31),Check stalls are cool and free,14:23:11
+1690313141,C15,REST,Lay down 0 min in the last hour (her normal 31),Check stalls are cool and free,14:25:41
+1690313576,C04,WATER,Standing at the water trough for 2+ minutes,Check trough flow / crowding,14:32:56
+1690313861,C05,REST,Lay down 15 min in the last hour (her normal 31),Check stalls are cool and free,14:37:41
+1690313936,C08,REST,Lay down 5 min in the last hour (her normal 35),Check stalls are cool and free,14:38:56
+1690313936,C12,REST,Lay down 0 min in the last hour (her normal 31),Check stalls are cool and free,14:38:56
+1690314281,C10,REST,Lay down 25 min in the last hour (her normal 50),Check stalls are cool and free,14:44:41
+1690314596,C04,REST,Lay down 21 min in the last hour (her normal 42),Check stalls are cool and free,14:49:56

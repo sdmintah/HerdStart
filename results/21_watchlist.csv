@@ -1,0 +1,209 @@
+date,cow,rank,score,n_signals,confidence,reasons,check
+2023-07-22,C01,,,0,no score,,
+2023-07-22,C02,,,0,no score,,
+2023-07-22,C03,,,0,no score,,
+2023-07-22,C04,,,0,no score,,
+2023-07-22,C05,,,0,no score,,
+2023-07-22,C06,,,0,no score,,
+2023-07-22,C07,,,0,no score,,
+2023-07-22,C08,,,0,no score,,
+2023-07-22,C09,,,0,no score,,
+2023-07-22,C10,,,0,no score,,
+2023-07-22,C11,,,0,no score,,
+2023-07-22,C12,,,0,no score,,
+2023-07-22,C13,,,0,no score,,
+2023-07-22,C14,,,0,no score,,
+2023-07-22,C15,,,0,no score,,
+2023-07-22,C16,,,0,no score,,
+2023-07-23,C01,,,0,no score,,
+2023-07-23,C02,,,0,no score,,
+2023-07-23,C03,,,0,no score,,
+2023-07-23,C04,,,0,no score,,
+2023-07-23,C05,,,0,no score,,
+2023-07-23,C06,,,0,no score,,
+2023-07-23,C07,,,0,no score,,
+2023-07-23,C08,,,0,no score,,
+2023-07-23,C09,,,0,no score,,
+2023-07-23,C10,,,0,no score,,
+2023-07-23,C11,,,0,no score,,
+2023-07-23,C12,,,0,no score,,
+2023-07-23,C13,,,0,no score,,
+2023-07-23,C14,,,0,no score,,
+2023-07-23,C15,,,0,no score,,
+2023-07-23,C16,,,0,no score,,
+2023-07-24,C01,,,0,no score,,
+2023-07-24,C02,,,0,no score,,
+2023-07-24,C03,,,0,no score,,
+2023-07-24,C04,,,0,no score,,
+2023-07-24,C05,,,0,no score,,
+2023-07-24,C06,,,0,no score,,
+2023-07-24,C07,,,0,no score,,
+2023-07-24,C08,,,0,no score,,
+2023-07-24,C09,,,0,no score,,
+2023-07-24,C10,,,0,no score,,
+2023-07-24,C11,,,0,no score,,
+2023-07-24,C12,,,0,no score,,
+2023-07-24,C13,,,0,no score,,
+2023-07-24,C14,,,0,no score,,
+2023-07-24,C15,,,0,no score,,
+2023-07-24,C16,,,0,no score,,
+2023-07-25,C05,1.0,8.969525028202305,2,medium,water-trough visits up: 38 vs usual 14 · lying time down: 586 min vs usual 718 min · walking distance up: 633 m vs usual 559 m,Check for individual heat stress or water access
+2023-07-25,C09,2.0,5.539378910211775,2,medium,milk yield down: 44.5 kg vs usual 50.8 kg · water-trough visits up: 19 vs usual 13 · neck activity up: 1.06 vs usual 0.96,Check the milk record and the udder at next milking
+2023-07-25,C10,3.0,5.1422706915601575,2,medium,milk yield down: 44.6 kg vs usual 50.8 kg · water-trough visits up: 17 vs usual 10,Check the milk record and the udder at next milking
+2023-07-25,C01,4.0,3.948435703266142,2,medium,lying time up: 922 min vs usual 850 min · lying bouts down: 8 vs usual 14 · water-trough visits down: 7 vs usual 11,Observe at next milking
+2023-07-25,C06,5.0,3.6964159007074717,1,medium,lying time down: 440 min vs usual 583 min,Check stall comfort and whether she is being displaced
+2023-07-25,C04,6.0,2.569946132321613,0,medium,water-trough visits down: 10 vs usual 15 · lying time down: 645 min vs usual 748 min,Observe at next milking
+2023-07-25,C08,7.0,2.147499121342549,0,medium,milk yield down: 46.7 kg vs usual 49.0 kg,Observe at next milking
+2023-07-25,C07,8.0,2.019323115194449,0,medium,,Observe at next milking
+2023-07-25,C11,9.0,1.657368618866712,0,low,milk yield down: 44.4 kg vs usual 46.3 kg,
+2023-07-25,C02,10.0,1.3121773146478242,0,medium,,
+2023-07-25,C03,11.0,1.1214180269437124,0,medium,,
+2023-07-25,C12,12.0,0.0,0,low,,
+2023-07-25,C13,13.0,0.0,0,low,,
+2023-07-25,C14,14.0,0.0,0,low,,
+2023-07-25,C15,15.0,0.0,0,low,,
+2023-07-25,C16,16.0,0.0,0,low,,
+2023-07-26,C03,1.0,4.483207709635236,1,medium,water-trough visits up: 23 vs usual 12 · walking distance up: 780 m vs usual 646 m,Check for individual heat stress or water access
+2023-07-26,C04,2.0,3.9896183021534926,1,medium,time at feed bunk down: 189 min vs usual 239 min · lying time up: 831 min vs usual 748 min,Observe at next milking
+2023-07-26,C02,3.0,3.584028371644443,1,medium,lying time down: 543 min vs usual 656 min,Check stall comfort and whether she is being displaced
+2023-07-26,C06,4.0,2.487001194816866,0,medium,walking distance down: 836 m vs usual 962 m · lying time up: 656 min vs usual 576 min · neck activity down: 1.01 vs usual 1.08,Observe at next milking
+2023-07-26,C01,5.0,2.3849687033645215,0,medium,lying bouts down: 8 vs usual 12,Observe at next milking
+2023-07-26,C09,6.0,1.9391559415193527,0,medium,,
+2023-07-26,C05,7.0,1.6854314996025959,0,medium,,
+2023-07-26,C07,8.0,1.6231882687663526,0,medium,,
+2023-07-26,C12,9.0,1.511494364248983,0,low,milk yield down: 29.8 kg vs usual 34.7 kg,
+2023-07-26,C11,10.0,1.3155305854986639,0,low,,
+2023-07-26,C08,11.0,1.2535694839702383,0,medium,,
+2023-07-26,C10,12.0,0.6366450890577089,0,medium,,
+2023-07-26,C13,13.0,0.21123039888381778,0,low,,
+2023-07-26,C14,14.0,0.0,0,low,,
+2023-07-26,C15,15.0,0.0,0,low,,
+2023-07-26,C16,16.0,0.0,0,low,,
+2023-07-27,C05,1.0,5.357383201716272,2,high,milk yield down: 48.5 kg vs usual 55.8 kg · neck activity down: 1.08 vs usual 1.16 · lying bouts up: 13 vs usual 9,Check the milk record and the udder at next milking
+2023-07-27,C03,2.0,3.426988115143714,1,high,water-trough visits up: 26 vs usual 13 · lying time up: 830 min vs usual 816 min,Check for individual heat stress or water access
+2023-07-27,C09,3.0,3.1871685701592236,2,high,lying time up: 766 min vs usual 740 min · neck activity down: 0.91 vs usual 0.98,Observe at next milking
+2023-07-27,C02,4.0,2.5287130476091644,0,high,lying time down: 540 min vs usual 651 min · neck activity down: 1.16 vs usual 1.21,Observe at next milking
+2023-07-27,C08,5.0,2.4668803418803416,0,high,water-trough visits up: 24 vs usual 13,Observe at next milking
+2023-07-27,C06,6.0,2.421700269861026,0,high,lying time up: 601 min vs usual 583 min · milk yield down: 48.1 kg vs usual 50.8 kg,Observe at next milking
+2023-07-27,C01,7.0,2.076996451571624,0,high,water-trough visits up: 14 vs usual 11,Observe at next milking
+2023-07-27,C15,8.0,1.9431974686325144,0,low,milk yield down: 45.1 kg vs usual 48.5 kg,
+2023-07-27,C10,9.0,1.770833333333333,0,high,,
+2023-07-27,C07,10.0,1.3909123943912296,0,high,,
+2023-07-27,C04,11.0,1.3740957649077163,0,high,,
+2023-07-27,C14,12.0,1.2954649809923457,0,low,,
+2023-07-27,C16,13.0,1.21816168241278,0,low,,
+2023-07-27,C11,14.0,0.0,0,low,,
+2023-07-27,C12,15.0,0.0,0,low,,
+2023-07-27,C13,16.0,0.0,0,low,,
+2023-07-28,C09,1.0,7.0882439880240256,2,high,walking distance up: 1142 m vs usual 732 m · lying bouts up: 18 vs usual 12 · neck activity up: 1.06 vs usual 0.97,Look her over: restless (walking more and getting up and down more often)
+2023-07-28,C02,2.0,3.5205468549980443,1,high,water-trough visits up: 25 vs usual 16,Check for individual heat stress or water access
+2023-07-28,C03,3.0,2.889741315792841,1,high,milk yield down: 44.8 kg vs usual 49.2 kg,Check the milk record and the udder at next milking
+2023-07-28,C07,4.0,2.617092150432368,1,high,time at feed bunk down: 216 min vs usual 248 min,Observe at next milking
+2023-07-28,C12,5.0,2.026258888075385,1,low,milk yield down: 29.1 kg vs usual 34.2 kg,Check the milk record and the udder at next milking
+2023-07-28,C14,6.0,1.81153048037476,0,low,milk yield down: 44.1 kg vs usual 47.9 kg,
+2023-07-28,C06,7.0,1.7278148277342402,0,high,,
+2023-07-28,C10,8.0,1.7262597219242304,0,high,,
+2023-07-28,C05,9.0,1.6419816146446529,0,high,,
+2023-07-28,C08,10.0,1.5609654131437867,0,high,,
+2023-07-28,C01,11.0,1.4392734914815404,0,high,,
+2023-07-28,C04,12.0,0.8644503862735707,0,high,,
+2023-07-28,C11,13.0,0.5484043133908615,0,low,,
+2023-07-28,C16,14.0,0.46238851398046543,0,low,,
+2023-07-28,C13,15.0,0.20961961107468663,0,low,,
+2023-07-28,C15,16.0,0.0,0,low,,
+2023-07-29,C09,1.0,10.894543361896972,5,high,walking distance up: 1447 m vs usual 734 m · lying bouts up: 23 vs usual 13 · water-trough visits up: 26 vs usual 19,Look her over: restless (walking more and getting up and down more often)
+2023-07-29,C16,2.0,5.070357119443712,1,low,milk yield down: 33.2 kg vs usual 40.4 kg,Check the milk record and the udder at next milking
+2023-07-29,C05,3.0,4.301314066826232,2,high,walking distance up: 689 m vs usual 580 m · milk yield down: 50.8 kg vs usual 55.3 kg,Check the milk record and the udder at next milking
+2023-07-29,C04,4.0,2.332859067885918,0,high,milk yield down: 35.5 kg vs usual 37.6 kg · time at feed bunk down: 190 min vs usual 232 min,Observe at next milking
+2023-07-29,C10,5.0,2.0817378728752693,0,high,,Observe at next milking
+2023-07-29,C02,6.0,2.0579961274253042,0,high,lying bouts down: 12 vs usual 14,Observe at next milking
+2023-07-29,C07,7.0,1.9648277447990796,0,high,,
+2023-07-29,C01,8.0,1.640447865347772,0,high,,
+2023-07-29,C08,9.0,1.4419791551142402,0,high,,
+2023-07-29,C03,10.0,1.3004138176498845,0,high,,
+2023-07-29,C06,11.0,1.2656585376866074,0,high,,
+2023-07-29,C15,12.0,0.3523535245046416,0,low,,
+2023-07-29,C13,13.0,0.07978923596025811,0,low,,
+2023-07-29,C11,14.0,0.0,0,low,,
+2023-07-29,C12,15.0,0.0,0,low,,
+2023-07-29,C14,16.0,0.0,0,low,,
+2023-07-30,C09,1.0,4.911862752192334,2,high,lying time up: 947 min vs usual 740 min · neck activity down: 0.89 vs usual 1.05,Observe at next milking
+2023-07-30,C05,2.0,4.612642568839691,1,high,milk yield down: 48.5 kg vs usual 55.3 kg,Check the milk record and the udder at next milking
+2023-07-30,C16,3.0,3.6228689372546845,1,low,milk yield down: 35.0 kg vs usual 40.4 kg,Check the milk record and the udder at next milking
+2023-07-30,C10,4.0,2.684547807026209,1,high,water-trough visits down: 7 vs usual 16,Observe at next milking
+2023-07-30,C03,5.0,2.399053672401961,1,high,lying time down: 787 min vs usual 819 min,Check stall comfort and whether she is being displaced
+2023-07-30,C01,6.0,2.371695855608617,1,high,lying bouts down: 8 vs usual 12,Observe at next milking
+2023-07-30,C04,7.0,1.9234293185878784,0,high,,
+2023-07-30,C06,8.0,1.6737952522626254,0,high,,
+2023-07-30,C08,9.0,1.6000539117059644,0,high,,
+2023-07-30,C14,10.0,1.4228100174595841,0,low,,
+2023-07-30,C07,11.0,0.9339835886835218,0,high,,
+2023-07-30,C11,12.0,0.6785016135702348,0,low,,
+2023-07-30,C02,13.0,0.6690159638901584,0,high,,
+2023-07-30,C12,14.0,0.07373475880563192,0,low,,
+2023-07-30,C13,15.0,0.0,0,low,,
+2023-07-30,C15,16.0,0.0,0,low,,
+2023-07-31,C09,1.0,4.046589197157525,1,high,lying time up: 900 min vs usual 740 min · walking distance down: 616 m vs usual 791 m · neck activity down: 0.97 vs usual 1.05,Observe at next milking
+2023-07-31,C08,2.0,2.9804183882582187,1,high,lying bouts up: 21 vs usual 15 · water-trough visits up: 18 vs usual 13,Check stall comfort and whether she is being displaced
+2023-07-31,C01,3.0,2.7662900858307338,0,high,lying time down: 800 min vs usual 908 min · milk yield down: 30.8 kg vs usual 33.6 kg · neck activity up: 1.01 vs usual 0.94,Observe at next milking
+2023-07-31,C06,4.0,2.69060744849273,0,high,water-trough visits down: 13 vs usual 21 · time at feed bunk down: 256 min vs usual 280 min,Observe at next milking
+2023-07-31,C03,5.0,2.640817307692317,1,high,water-trough visits up: 19 vs usual 13,Check for individual heat stress or water access
+2023-07-31,C07,6.0,2.143445044523819,0,high,lying bouts down: 17 vs usual 21,Observe at next milking
+2023-07-31,C10,7.0,1.8978071063464936,0,high,walking distance up: 671 m vs usual 569 m,
+2023-07-31,C05,8.0,1.8084659760597406,0,high,,
+2023-07-31,C02,9.0,1.6746849726918078,0,high,,
+2023-07-31,C16,10.0,1.6318828160618781,0,low,milk yield down: 35.4 kg vs usual 39.5 kg,
+2023-07-31,C14,11.0,1.3610355035174921,0,low,,
+2023-07-31,C04,12.0,1.0913393852874538,0,high,,
+2023-07-31,C12,13.0,0.05480729174100876,0,low,,
+2023-07-31,C11,14.0,0.0,0,low,,
+2023-07-31,C13,15.0,0.0,0,low,,
+2023-07-31,C15,16.0,0.0,0,low,,
+2023-08-01,C06,1.0,3.285957090877431,2,high,lying time down: 533 min vs usual 664 min · neck activity up: 1.13 vs usual 1.04,"Observe for heat (oestrus) or restlessness (moving more, lying less)"
+2023-08-01,C12,2.0,2.6731490633004626,1,low,milk yield down: 30.8 kg vs usual 34.2 kg,Check the milk record and the udder at next milking
+2023-08-01,C15,3.0,2.6075322698470775,1,low,milk yield down: 44.5 kg vs usual 49.4 kg,Check the milk record and the udder at next milking
+2023-08-01,C08,4.0,2.45249241525355,0,high,milk yield down: 44.3 kg vs usual 46.7 kg,Observe at next milking
+2023-08-01,C04,5.0,2.15365995490957,0,high,water-trough visits up: 21 vs usual 15,Observe at next milking
+2023-08-01,C10,6.0,1.9768631745019432,0,high,,
+2023-08-01,C01,7.0,1.6832317504041074,0,high,,
+2023-08-01,C05,8.0,1.615331733642909,0,high,,
+2023-08-01,C09,9.0,1.394339260910601,0,high,,
+2023-08-01,C03,10.0,1.3605454049285983,0,high,,
+2023-08-01,C02,11.0,1.1825574719660377,0,high,,
+2023-08-01,C07,12.0,1.02918946972487,0,high,,
+2023-08-01,C13,13.0,0.15662752461657553,0,low,,
+2023-08-01,C14,14.0,0.15662752461657553,0,low,,
+2023-08-01,C11,15.0,0.027268234456590934,0,low,,
+2023-08-01,C16,16.0,0.0,0,low,,
+2023-08-02,C08,1.0,7.107653023682923,4,high,walking distance up: 1262 m vs usual 724 m · lying time down: 436 min vs usual 766 min · time at feed bunk down: 189 min vs usual 236 min,"Observe for heat (oestrus) or restlessness (moving more, lying less)"
+2023-08-02,C01,2.0,3.3489792505614187,2,high,lying bouts up: 17 vs usual 12 · time at feed bunk down: 161 min vs usual 200 min,Check stall comfort and whether she is being displaced
+2023-08-02,C03,3.0,3.225508501365716,1,high,walking distance up: 906 m vs usual 649 m · water-trough visits up: 21 vs usual 13,Observe at next milking
+2023-08-02,C09,4.0,1.7236539199751888,0,high,,
+2023-08-02,C04,5.0,1.6000938666805546,0,high,,
+2023-08-02,C06,6.0,1.4393610984780951,0,high,,
+2023-08-02,C02,7.0,1.3476424699928042,0,high,,
+2023-08-02,C05,8.0,1.3217113480069327,0,high,,
+2023-08-02,C13,9.0,1.2861761962076228,0,low,,
+2023-08-02,C10,10.0,1.1398229178567112,0,high,,
+2023-08-02,C07,11.0,1.0030575619665385,0,high,,
+2023-08-02,C11,12.0,0.7106654517185437,0,low,,
+2023-08-02,C14,13.0,0.5065464576925333,0,low,,
+2023-08-02,C12,14.0,0.0,0,low,,
+2023-08-02,C15,15.0,0.0,0,low,,
+2023-08-02,C16,16.0,0.0,0,low,,
+2023-08-03,C08,1.0,7.289564321156584,2,high,walking distance up: 1227 m vs usual 724 m · time at feed bunk down: 126 min vs usual 227 min · neck activity up: 1.21 vs usual 1.09,Observe at next milking
+2023-08-03,C10,2.0,3.129758134029129,1,high,lying bouts up: 22 vs usual 13,Check stall comfort and whether she is being displaced
+2023-08-03,C06,3.0,2.9554377779892906,1,high,time at feed bunk down: 215 min vs usual 293 min,Observe at next milking
+2023-08-03,C07,4.0,2.449168783958589,0,high,lying bouts down: 18 vs usual 21,Observe at next milking
+2023-08-03,C04,5.0,2.4385256207109745,0,high,neck activity up: 1.05 vs usual 0.96 · water-trough visits up: 27 vs usual 15,Observe at next milking
+2023-08-03,C03,6.0,2.1555136932913945,0,high,,Observe at next milking
+2023-08-03,C02,7.0,2.1069581138022824,0,high,water-trough visits up: 21 vs usual 14,Observe at next milking
+2023-08-03,C09,8.0,1.9702478021137297,0,high,,
+2023-08-03,C05,9.0,1.3547091379623133,0,high,,
+2023-08-03,C12,10.0,0.9831171701386001,0,low,,
+2023-08-03,C01,11.0,0.9780608216074707,0,high,,
+2023-08-03,C11,12.0,0.33740228759044455,0,low,,
+2023-08-03,C13,13.0,0.0,0,low,,
+2023-08-03,C14,14.0,0.0,0,low,,
+2023-08-03,C15,15.0,0.0,0,low,,
+2023-08-03,C16,16.0,0.0,0,low,,

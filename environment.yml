@@ -1,0 +1,26 @@
+# HerdStat / MmCows hackathon environment
+#   PYTHONNOUSERSITE=1 conda env create -f environment.yml
+#   (PYTHONNOUSERSITE=1 stops pip from skipping huggingface_hub because a copy exists in ~/.local)
+#   conda activate herdstat
+# Versions pinned to the ones the pipeline (steps 03-14) and the app (16) were built with.
+name: herdstat
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy=1.26.4
+  - pandas=2.2.2
+  - scipy=1.13.1
+  - scikit-learn=1.4.2
+  - statsmodels=0.14.2
+  - matplotlib=3.8.4
+  - pyarrow=14.0.2
+  - openpyxl=3.1.2
+  - pillow=10.3.0
+  - plotly=5.22.0
+  - streamlit=1.32.0
+  - pip
+  - pip:
+      - huggingface_hub[hf_xet]   # 'hf download' for steps 00a/00b
+      - anthropic>=1.1,<2              # 💬 Ask HerdStart (Claude API; scripts/26_chat_setup.sh)
+      - streamlit-mic-recorder>=0.0.8  # 🎤 voice notes -> text in the browser

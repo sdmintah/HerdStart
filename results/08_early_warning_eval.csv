@@ -1,0 +1,13 @@
+outcome,strategy,n_cow_days,base_rate,n_checks,hits,precision,recall,lift,auc
+raw next-day drop,THI rule (all cows if THI>=72),90,0.222,50.0,16.0,0.32,0.8,1.44,
+raw next-day drop,HSI top-3 on THI>=72 days,90,0.222,15.0,5.0,0.333,0.25,1.5,
+raw next-day drop,sensor flags (ours),90,0.222,16.0,4.0,0.25,0.2,1.125,
+raw next-day drop,sensor flags on THI>=72 days,90,0.222,10.0,3.0,0.3,0.15,1.35,
+raw next-day drop,AUC: sensor score,90,0.222,,,,,,0.539
+raw next-day drop,AUC: THI,90,0.222,,,,,,0.657
+cow-specific next-day drop,THI rule (all cows if THI>=72),90,0.167,50.0,9.0,0.18,0.6,1.08,
+cow-specific next-day drop,HSI top-3 on THI>=72 days,90,0.167,15.0,4.0,0.267,0.267,1.6,
+cow-specific next-day drop,sensor flags (ours),90,0.167,16.0,1.0,0.062,0.067,0.375,
+cow-specific next-day drop,sensor flags on THI>=72 days,90,0.167,10.0,0.0,0.0,0.0,0.0,
+cow-specific next-day drop,AUC: sensor score,90,0.167,,,,,,0.519
+cow-specific next-day drop,AUC: THI,90,0.167,,,,,,0.438

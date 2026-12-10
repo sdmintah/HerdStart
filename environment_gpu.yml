@@ -1,0 +1,23 @@
+# GPU environment for the posture pilot (step 18) - kept separate from 'herdstat'.
+#   PYTHONNOUSERSITE=1 conda env create -f environment_gpu.yml
+# (scripts/18_pose_pilot_setup.sh does this and downloads the model weights)
+name: herdstat-gpu
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy=1.26.4
+  - pandas=2.2.2
+  - pyarrow=14.0.2
+  - pillow=10.3.0
+  - scipy=1.13.1      # needed by the ViTPose image processor (crashes with NameError 'inv' without it)
+  - pip
+  - pip:
+      - --extra-index-url https://download.pytorch.org/whl/cu121
+      - torch==2.4.1
+      - transformers==4.48.3     # first versions with ViTPose / ViTPose++
+      - huggingface_hub[hf_xet]
+      # step 23 (camera-only pipeline, added by scripts/23_camera_setup.sh)
+      - torchvision==0.19.1      # EfficientNet-B0 behaviour / cow-ID models
+      - ultralytics==8.2.103     # YOLOv8x cow detector
+      - opencv-python-headless==4.10.0.84   # reads the daily videos (no libGL on the nodes)

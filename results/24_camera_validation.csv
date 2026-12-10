@@ -1,0 +1,3 @@
+check,n,accuracy,macro_f1,coverage,behaviour_agree,id_agree
+ground truth,15818,0.7652674168668605,0.5586599507558154,0.8327893018848057,,
+pred_labels boxes,32690,,,,0.821290914652799,0.8028449066992964

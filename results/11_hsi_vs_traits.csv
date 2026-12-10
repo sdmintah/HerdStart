@@ -1,0 +1,11 @@
+cow,preg_status,days_pregnant_mid,n_calvings_before,n_medical_before,milk_mean_kg,DIM_mid,HSI,rank
+C04,pregnant,155.0,6,9,38.04,590.0,0.76,1
+C05,pregnant,,4,25,53.19,194.0,0.72,2
+C09,pregnant,,4,8,49.02,189.0,0.42,3
+C02,pregnant,57.0,5,7,48.82,139.0,0.15,4
+C07,pregnant,,4,9,48.19,153.0,-0.01,5
+C10,pregnant,43.0,7,7,49.06,189.0,-0.06,6
+C01,pregnant,,5,9,32.99,213.0,-0.13,7
+C08,unknown,,4,9,47.5,119.0,-0.3,8
+C03,pregnant,113.0,4,6,48.46,653.0,-0.41,9
+C06,pregnant,50.0,4,22,49.9,131.0,-1.15,10

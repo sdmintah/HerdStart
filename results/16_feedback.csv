@@ -1,0 +1,3 @@
+date,time,hour,cow,code,reason,action,kg_at_risk,outcome
+2023-07-25,07-25 17:00,17,C06,REST,Lay down 4 min in last 4 h (normal 64),Check stalls are cool & free; look for lameness or bullying,0.55,nothing wrong
+2023-07-24,07-24 13:00,13,C07,WATER,No drinking seen in the last 6 h,Check her trough / access to water,0.27,done

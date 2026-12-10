@@ -1,0 +1,5 @@
+behavior,reduced_sensors,corr_with_full,mean_abs_diff_min_per_day,mean_bias_min_per_day
+feeding,collar + ankle (no UWB),0.854,35.331,33.715
+feeding,collar only,0.856,37.4,35.923
+lying,collar + ankle (no UWB),0.999,4.385,-3.754
+lying,collar only,0.921,42.123,-3.538

@@ -1,0 +1,2 @@
+model,n,kg_per_THI,ci95_lo,ci95_hi,p,thi_onset
+next-day milk ~ THI + cow FE (cluster SE),208,-0.095,-0.1527,-0.0372,0.0013,68.0

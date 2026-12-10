@@ -1,0 +1,20 @@
+Leave-one-cow-out, features = all (imu+uwb+ankle)
+
+              precision    recall  f1-score   support
+
+    drinking       0.62      0.80      0.70       155
+     feeding       0.97      0.98      0.98      2261
+       lying       1.00      0.99      0.99      6063
+    standing       0.96      0.92      0.94      3315
+     walking       0.19      0.45      0.27        73
+
+    accuracy                           0.96     11867
+   macro avg       0.75      0.83      0.78     11867
+weighted avg       0.97      0.96      0.97     11867
+
+               pred_drinking  pred_feeding  pred_lying  pred_standing  pred_walking
+true_drinking            124             0           0             24             7
+true_feeding               0          2216           2             32            11
+true_lying                 0             0        6028             34             1
+true_standing             72            60          22           3037           124
+true_walking               3             3           2             32            33

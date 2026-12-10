@@ -1,0 +1,6 @@
+measure,camera,sensor,n_cow_days,r_pooled,r_within_cow
+lying time (ankle),cam_lying_min,lying_min,114,0.377,0.576
+lying bouts (ankle),cam_lying_bouts,lying_bouts,114,0.508,0.034
+time at feed bunk (location tag),cam_feed_min,feed_min,114,0.117,0.368
+water-trough visits (location tag),cam_drink_visits,trough_visits,114,0.352,0.159
+walking distance (location tag),cam_move,move_m,114,0.309,0.43

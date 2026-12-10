@@ -1,0 +1,54 @@
+camera boxes: 557,194 from 15 day files
+
+==========================================================================================
+0. Cow identity check (25 Jul, box by box vs the authors' labels)
+==========================================================================================
+all boxes              n=32,690 · as is 5.7% · text-sorted labels 80.3% · best possible matching 80.3%
+  best matching (our -> authors'): C01->C01, C02->C10, C03->C11, C04->C12, C05->C13, C06->C14, C07->C15, C08->C16, C09->C02, C10->C03, C11->C04, C12->C05, C13->C06, C14->C07, C15->C08, C16->C09
+lying-cow ID model     n= 6,710 · as is 5.9% · text-sorted labels 43.4% · best possible matching 43.4%
+standing-cow ID model  n=25,980 · as is 5.7% · text-sorted labels 89.8% · best possible matching 89.8%
+-> labels were text-sorted: applying that fixed rule to all days (80% agree)
+
+==========================================================================================
+1. Does our camera pipeline reproduce the dataset's camera results? (25 Jul)
+==========================================================================================
+vs video ground truth: 15,818 cow-minutes seen (83% of labelled) · accuracy 0.765 · macro F1 0.559   (authors' pred_labels: 0.900 / 0.61)
+vs authors' pred_labels, box by box: 32,690 matched boxes · same behaviour 82.1% · same cow ID 80.3%
+  (low agreement on both = timing or preprocessing is off; check before trusting sections 2-3)
+
+==========================================================================================
+2. Camera measures vs wearables, per cow-day (22 Jul - 3 Aug)
+==========================================================================================
+lying time (ankle)                     n=114  r = +0.38 (pooled)  +0.58 (day-to-day, same cow)
+lying bouts (ankle)                    n=114  r = +0.51 (pooled)  +0.03 (day-to-day, same cow)
+time at feed bunk (location tag)       n=114  r = +0.12 (pooled)  +0.37 (day-to-day, same cow)
+water-trough visits (location tag)     n=114  r = +0.35 (pooled)  +0.16 (day-to-day, same cow)
+walking distance (location tag)        n=114  r = +0.31 (pooled)  +0.43 (day-to-day, same cow)
+Pooled r = does the camera rank cows like the sensor; within-cow r = does it see the same day-to-day changes (what the watchlist needs).
+
+==========================================================================================
+3. Do camera sets catch problem days as well as wearables? (same false-alarm workload)
+==========================================================================================
+Test cow-days: 82 (wearable cows C01-C10, days where every measure scores)
+
+Share of injected problem days caught (%), moderate / mild:
+
+[moderate]
+scenario                                          Illness-like  Lameness-like  Milk drop only  Oestrus-like
+config                                                                                                     
+Milk meter only                                           70.0           24.0            84.0          24.0
+📷 Camera + milk                                           51.0           18.0            38.0          85.0
+Wearables + milk (no body temp)                           54.0           22.0            44.0          96.0
+All wearables + milk                                     100.0           22.0            45.0          96.0
+📷 Camera + milk + body temp (thermal, best case)         100.0           18.0            38.0          85.0
+
+[mild]
+scenario                                          Illness-like  Lameness-like  Milk drop only  Oestrus-like
+config                                                                                                     
+Milk meter only                                           38.0           16.0            44.0          16.0
+📷 Camera + milk                                           20.0           11.0            16.0          27.0
+Wearables + milk (no body temp)                           23.0           10.0            17.0          44.0
+All wearables + milk                                     100.0           10.0            17.0          44.0
+📷 Camera + milk + body temp (thermal, best case)         100.0           11.0            16.0          27.0
+
+Notes: simulated problems, not real cases; 95% CIs in 24_injection_camera.csv. The thermal row uses bolus body temperature as a best case - a real thermal camera would be less precise. Camera ID comes from a model trained on these 16 cows; on a new farm, RFID readers at the parlour exit could supply the ID instead.

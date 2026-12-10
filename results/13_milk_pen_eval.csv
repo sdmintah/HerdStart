@@ -1,0 +1,5 @@
+model,n_days,MAE_kg,r,better_than_no_change
+no change,12,10.212,,0.0
+old rule: yesterday's THI x herd slope,12,8.645,0.622,0.153
+"pen model, 1-day THI",12,9.803,0.368,0.04
+"pen model, 3-day THI (used)",12,6.7,0.684,0.344

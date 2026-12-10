@@ -1,0 +1,31 @@
+movement noise threshold from stationary tags: 0.04 m per minute
+daily features: 240 cow-days, hourly: 3313 rows
+metrics used: milk_kg, lying_min, lying_bouts, feed_min, trough_visits, move_m, cbt_mean_c, cbt_min_above_39_5, neck_activity
+
+scored cow-days: 160 (a cow needs 3 previous days before she is scored)
+confidence mix: {'high': 80, 'low': 60, 'medium': 20}
+cow-days with score >= 2 (a suggested check is given): 58
+
+Watchlist for 2023-08-01 (top 3):
+  1. C06  score 3.3  [high]  lying time down: 533 min vs usual 664 min · neck activity up: 1.13 vs usual 1.04
+     -> Observe for heat (oestrus) or restlessness (moving more, lying less)
+  2. C12  score 2.7  [low]  milk yield down: 30.8 kg vs usual 34.2 kg
+     -> Check the milk record and the udder at next milking
+  3. C15  score 2.6  [low]  milk yield down: 44.5 kg vs usual 49.4 kg
+     -> Check the milk record and the udder at next milking
+
+Watchlist for 2023-08-02 (top 3):
+  1. C08  score 7.1  [high]  walking distance up: 1262 m vs usual 724 m · lying time down: 436 min vs usual 766 min · time at feed bunk down: 189 min vs usual 236 min
+     -> Observe for heat (oestrus) or restlessness (moving more, lying less)
+  2. C01  score 3.3  [high]  lying bouts up: 17 vs usual 12 · time at feed bunk down: 161 min vs usual 200 min
+     -> Check stall comfort and whether she is being displaced
+  3. C03  score 3.2  [high]  walking distance up: 906 m vs usual 649 m · water-trough visits up: 21 vs usual 13
+     -> Observe at next milking
+
+Watchlist for 2023-08-03 (top 3):
+  1. C08  score 7.3  [high]  walking distance up: 1227 m vs usual 724 m · time at feed bunk down: 126 min vs usual 227 min · neck activity up: 1.21 vs usual 1.09
+     -> Observe at next milking
+  2. C10  score 3.1  [high]  lying bouts up: 22 vs usual 13
+     -> Check stall comfort and whether she is being displaced
+  3. C06  score 3.0  [high]  time at feed bunk down: 215 min vs usual 293 min
+     -> Observe at next milking

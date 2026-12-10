@@ -1,0 +1,5 @@
+model,n,MAE_kg,RMSE_kg,skill_vs_persistence
+persistence,80,2.228,2.876,0.0
+own-curve,80,2.312,2.885,-0.038
+ridge THI-only,80,2.581,3.167,-0.158
+ridge +sensors,80,2.648,3.423,-0.188

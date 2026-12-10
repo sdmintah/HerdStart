@@ -1,0 +1,89 @@
+
+==========================================================================================
+1. Morning watchlist, all sensors
+==========================================================================================
+Scored cow-days: 160 (first scorable morning needs 3 previous days)
+Confidence mix: {'high': 80, 'low': 60, 'medium': 20}
+
+Concern on real (normal) cow-days, by measurement - similar tails mean no single noisy measurement dominates the watchlist:
+                     median  90th  95th  99th
+milk yield             0.00  1.63  2.46  4.38
+lying time             0.48  2.06  2.74  3.56
+lying bouts            0.57  1.63  2.05  2.57
+time at feed bunk      0.00  1.44  2.16  3.05
+water-trough visits    0.72  1.93  2.35  3.68
+walking distance       0.49  1.67  2.36  5.93
+body temperature       0.01  0.76  0.98  1.69
+time above 39.5 °C     0.00  0.00  0.00  0.00
+neck activity          0.50  1.58  1.91  2.11
+
+Watchlist for 2023-07-29 (top 4):
+  1. C09  score 10.9  [high]  walking distance up: 1447 m vs usual 734 m · lying bouts up: 23 vs usual 13 · water-trough visits up: 26 vs usual 19
+     -> Look her over: restless (walking more and getting up and down more often)
+  2. C16  score 5.1  [low]  milk yield down: 33.2 kg vs usual 40.4 kg
+     -> Check the milk record and the udder at next milking
+  3. C05  score 4.3  [high]  walking distance up: 689 m vs usual 580 m · milk yield down: 50.8 kg vs usual 55.3 kg
+     -> Check the milk record and the udder at next milking
+  4. C04  score 2.3  [high]  milk yield down: 35.5 kg vs usual 37.6 kg · time at feed bunk down: 190 min vs usual 232 min
+     -> Observe at next milking
+
+Watchlist for 2023-08-02 (top 4):
+  1. C08  score 7.1  [high]  walking distance up: 1262 m vs usual 724 m · lying time down: 436 min vs usual 766 min · time at feed bunk down: 189 min vs usual 236 min
+     -> Observe for heat (oestrus) or restlessness (moving more, lying less)
+  2. C01  score 3.3  [high]  lying bouts up: 17 vs usual 12 · time at feed bunk down: 161 min vs usual 200 min
+     -> Check stall comfort and whether she is being displaced
+  3. C03  score 3.2  [high]  walking distance up: 906 m vs usual 649 m · water-trough visits up: 21 vs usual 13
+     -> Observe at next milking
+  4. C09  score 1.7  [high]  
+
+==========================================================================================
+2. Do the sensors catch realistic problem patterns? (same false-alarm workload)
+==========================================================================================
+Assumed one-day changes (moderate; mild = half):
+  Lameness-like   lying time +90, lying bouts -2, walking distance x0.8, time at feed bunk x0.9, milk yield x0.97
+  Illness-like    time at feed bunk x0.75, body temperature +0.4, time above 39.5 °C +120, milk yield x0.9, lying time -30, neck activity x0.9
+  Oestrus-like    walking distance x1.6, lying time -90, lying bouts +3, neck activity x1.3, time at feed bunk x0.9, milk yield x0.97
+  Milk drop only  milk yield x0.88
+Milk meter only: alert threshold 1.58 (alerts on 10% of normal cow-days)
++ ankle sensor: alert threshold 3.39 (alerts on 10% of normal cow-days)
++ location tag: alert threshold 4.37 (alerts on 10% of normal cow-days)
++ body temperature: alert threshold 4.37 (alerts on 10% of normal cow-days)
++ neck motion (all): alert threshold 4.50 (alerts on 10% of normal cow-days)
+Milk lane + all sensors (recommended): milk lane >= 2.42, all-sensor score >= 5.14 (alerts on 10% of normal cow-days)
+Simple rule (lying -20% or body temp +0.5 °C): fixed thresholds, alerts on 2% of normal cow-days
+Test cow-days: 100 (10 wearable cows x days with full history)
+
+Share of injected problem days caught (alert raised):
+config                   Simple rule (lying -20% or body temp +0.5 °C)  Milk meter only  + ankle sensor  + location tag  + body temperature  + neck motion (all)  Milk lane + all sensors (recommended)
+scenario       severity                                                                                                                                                                                
+Lameness-like  mild                                                1.0             15.0            12.0            13.0                13.0                 13.0                                   13.0
+               moderate                                            1.0             26.0            21.0            15.0                15.0                 15.0                                   16.0
+Illness-like   mild                                                5.0             37.0            21.0            17.0               100.0                100.0                                   65.0
+               moderate                                           16.0             70.0            41.0            47.0               100.0                100.0                                  100.0
+Oestrus-like   mild                                               13.0             15.0            18.0            31.0                31.0                 52.0                                   35.0
+               moderate                                           25.0             26.0            27.0            90.0                91.0                100.0                                   99.0
+Milk drop only mild                                                2.0             44.0            23.0            14.0                14.0                 13.0                                   27.0
+               moderate                                            2.0             83.0            53.0            39.0                39.0                 37.0                                   62.0
+
+Share where the cow is in the top 2 of the 10-cow watchlist that morning:
+config                   Milk meter only  + ankle sensor  + location tag  + body temperature  + neck motion (all)
+scenario       severity                                                                                          
+Lameness-like  mild                 29.0            25.0            20.0                20.0                 21.0
+               moderate             36.0            45.0            46.0                46.0                 47.0
+Illness-like   mild                 51.0            32.0            35.0                97.0                 97.0
+               moderate             85.0            58.0            69.0               100.0                100.0
+Oestrus-like   mild                 29.0            23.0            58.0                58.0                 73.0
+               moderate             36.0            48.0            97.0                97.0                 99.0
+Milk drop only mild                 64.0            34.0            26.0                26.0                 26.0
+               moderate             94.0            67.0            54.0                54.0                 54.0
+
+==========================================================================================
+3. Real milk drops during the study: what else changed?
+==========================================================================================
+6 cow-days with an individual milk drop (herd-adjusted z <= -2):
+  C09 2023-07-25: milk 44.5 kg vs usual 50.8; same day strongest other: water-trough visits 2.2, neck activity 1.6; day before: n/a
+  C05 2023-07-27: milk 48.5 kg vs usual 55.8; same day strongest other: neck activity 2.0, lying bouts 1.6; day before: water-trough visits 1.2, neck activity 0.9
+  C05 2023-07-30: milk 48.5 kg vs usual 55.3; same day strongest other: neck activity 1.0, water-trough visits 0.9; day before: walking distance 3.1, lying bouts 0.9
+  C10 2023-07-25: milk 44.6 kg vs usual 50.8; same day strongest other: water-trough visits 3.0, lying bouts 0.8; day before: n/a
+  C05 2023-07-29: milk 50.8 kg vs usual 55.3; same day strongest other: walking distance 3.1, lying bouts 0.9; day before: water-trough visits 1.2, walking distance 0.9
+  C03 2023-07-28: milk 44.8 kg vs usual 49.2; same day strongest other: neck activity 0.9, water-trough visits 0.7; day before: water-trough visits 2.6, lying time 1.7
